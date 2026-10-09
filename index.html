@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0b0e14">
 <title>Imagens Aleatórias — uma janela para o mundo</title>
+    <meta name="description" content="Uma janela aleatória pro mundo: fotos livres do Wikimedia Commons com contexto — recarregue e descubra.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
@@ -17,6 +18,14 @@
     --shadow:0 10px 40px rgba(0,0,0,.55);
   }
   *{box-sizing:border-box}
+  /* piso de acabamento: superfícies do navegador na identidade */
+  ::selection{background:rgba(124,140,255,.32);color:#fff}
+  :focus-visible{outline:2px solid var(--brand);outline-offset:2px;border-radius:8px}
+  html{scrollbar-color:rgba(124,140,255,.35) transparent;scrollbar-width:thin}
+  ::-webkit-scrollbar{width:10px}
+  ::-webkit-scrollbar-track{background:transparent}
+  ::-webkit-scrollbar-thumb{background:rgba(124,140,255,.35);border-radius:99px;border:2px solid var(--bg)}
+  input::placeholder,textarea::placeholder{color:var(--muted);opacity:.75}
   html,body{height:100%}
   body{margin:0;background:var(--bg);color:var(--ink);overflow:hidden;
     font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,Helvetica,Arial,sans-serif;

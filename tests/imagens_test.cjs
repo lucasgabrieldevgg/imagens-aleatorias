@@ -48,5 +48,10 @@ t('prefers-reduced-motion respeitado', /prefers-reduced-motion/.test(html));
 t('sem segredo no código', !/ghp_[A-Za-z0-9]{20,}|sk-or-v1-|sk-ant-|vcp_[A-Za-z0-9]{20,}/.test(html));
 
 console.log('\n══════════════════════════');
+t('piso: seleção na identidade', html.includes('::selection{background:rgba(124,140,255,.32)'));
+t('piso: foco visível', html.includes(':focus-visible{outline:2px solid var(--brand)'));
+t('piso: scrollbar temático', html.includes('scrollbar-color:rgba(124,140,255,.35)'));
+t('piso: placeholders legíveis', html.includes('::placeholder{color:var(--muted)'));
+t('piso: meta description', html.includes('<meta name="description"'));
 console.log(`RESULTADO: ${ok} ✓ / ${fail} ✗ ${fail === 0 ? '— GALERIA ÍNTEGRA 🖼' : '— HÁ REGRESSÕES!'}`);
 process.exit(fail === 0 ? 0 : 1);
