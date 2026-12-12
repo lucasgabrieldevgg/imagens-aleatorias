@@ -235,7 +235,7 @@
   #splash.off{opacity:1}
   #splash.off::before{animation:janela-cortina-e .95s var(--ease) .1s both}
   #splash.off::after{animation:janela-cortina-d .95s var(--ease) .1s both}
-  #splash.off>*{opacity:0;transform:translateY(-14px);transition:opacity .35s ease,transform .35s ease}
+  #splash.off>*{animation:none!important;opacity:0;transform:translateY(-14px);transition:opacity .35s ease,transform .35s ease}
   #splash .t{font-size:clamp(54px,9vw,84px);line-height:1;display:flex}
   #splash .t span{display:inline-block;animation:janela-letra .85s var(--ease) both}
   #splash .t span:nth-child(1){animation-delay:.05s}#splash .t span:nth-child(2){animation-delay:.13s}
