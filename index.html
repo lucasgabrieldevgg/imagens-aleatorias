@@ -1082,5 +1082,18 @@ if('IntersectionObserver' in window){
 setTimeout(revealAll,2500); setTimeout(revealAll,6000);
 })();
 </script>
+
+<style>
+/* vida-visivel: assinatura viva na primeira tela (continua, sem depender de toque/rolagem) */
+
+body::after{content:"";position:fixed;top:-12vh;bottom:-12vh;left:0;width:34vw;max-width:170px;background:rgba(255,214,140,.13);box-shadow:0 0 90px 48px rgba(255,205,110,.10);pointer-events:none;z-index:1;animation:vv-luz 5.2s ease-in-out infinite alternate}
+@keyframes vv-luz{from{transform:translateX(-42vw) skewX(-14deg)}to{transform:translateX(114vw) skewX(-14deg)}}
+#pic.on{animation:janela-abre .95s var(--ease) both,vv-ken 8s ease-in-out .95s infinite alternate}
+@keyframes vv-ken{from{transform:scale(1.03) translate(1.2%,-.6%)}to{transform:scale(1.13) translate(-2.2%,1.4%)}}
+.brand svg circle{transform-box:fill-box;transform-origin:center;animation:vv-sol 2.4s ease-in-out infinite}
+@keyframes vv-sol{0%,100%{transform:scale(1);opacity:.75}50%{transform:scale(1.55);opacity:1}}
+@media (prefers-reduced-motion:reduce){body::after{display:none}#pic.on,.brand svg circle{animation:none!important}}
+
+</style>
 </body>
 </html>
