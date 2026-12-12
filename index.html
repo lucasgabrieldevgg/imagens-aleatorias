@@ -179,6 +179,94 @@
   .reveal.in{opacity:1;transition:opacity .5s ease,transform .5s ease}
   @media (prefers-reduced-motion:reduce){ .reveal{opacity:1} .reveal:not(.in){transform:none} }
 
+  /* ═══ camada prêmio: a janela abre ═══
+     Assinatura: cortinas do splash, foto revelada como vidraça que abre
+     (clip-path), Ken Burns lento, placa de museu em cascata. Só
+     transform/opacity/clip-path; atribuição sempre visível. */
+  @keyframes janela-kenburns{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.09) translate(-1.2%,1%)}}
+  @keyframes janela-abre{from{clip-path:inset(6% 9% 6% 9% round 18px);opacity:0}to{clip-path:inset(0 0 0 0 round 0);opacity:1}}
+  @keyframes janela-sobe{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+  @keyframes janela-regua{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  @keyframes janela-letra{from{opacity:0;transform:translateY(38px) rotate(2deg)}to{opacity:1;transform:none}}
+  @keyframes janela-cortina-e{to{transform:translateX(-101%)}}
+  @keyframes janela-cortina-d{to{transform:translateX(101%)}}
+  @keyframes janela-pop{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1)}}
+  @keyframes janela-brilho{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+  @keyframes janela-desce{from{opacity:0;transform:translateY(-100%)}to{opacity:1;transform:none}}
+
+  #bg{transform:scale(1.14) translate(var(--px,0px),var(--py,0px));transition:opacity .6s ease,transform .9s var(--ease)}
+  #pic.on{animation:janela-abre .95s var(--ease) both,janela-kenburns 24s ease-in-out .95s infinite alternate}
+  #pic.dim{animation:none}
+  header{animation:janela-desce .8s var(--ease) .15s both}
+  .brand{font-size:23px}
+  .brand svg{transition:transform .5s var(--ease)}
+  .brand:hover svg{transform:rotate(-4deg) scale(1.06)}
+  #ctrl .cbt{animation:janela-sobe .7s var(--ease) both}
+  #ctrl .cbt:nth-child(1){animation-delay:.55s}#ctrl .cbt:nth-child(2){animation-delay:.65s}
+  #ctrl .cbt:nth-child(3){animation-delay:.75s}#ctrl .cbt:nth-child(4){animation-delay:.85s}
+  #ctrl .cbt:nth-child(5){animation-delay:.95s}
+  #c-next:hover svg{transform:translateX(2px)}
+  #c-next svg{transition:transform .25s var(--ease)}
+  .cbt.heart.pop svg{animation:janela-pop .45s var(--ease)}
+  #chip-modo .caret{transition:transform .3s var(--ease);display:inline-block}
+  #chip-modo:hover .caret{transform:rotate(180deg)}
+
+  /* placa de museu: título serif grande, régua âmbar desenhando, cascata */
+  #cap{border-left:none;padding:16px 20px 15px;transform:translateY(18px);transition:opacity .55s var(--ease),transform .55s var(--ease)}
+  #cap::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--brand);transform:scaleY(0);transform-origin:50% 0;transition:transform .7s var(--ease) .1s}
+  #cap.on::before{transform:scaleY(1)}
+  #cap .t{font-size:clamp(20px,2.6vw,27px);line-height:1.18;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+  #cap.on .t{animation:janela-sobe .65s var(--ease) .08s both}
+  #cap.on .m{animation:janela-sobe .65s var(--ease) .2s both}
+  #cap .m a{position:relative;text-decoration:none}
+  #cap .m a::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--brand);transform:scaleX(0);transform-origin:100% 50%;transition:transform .35s var(--ease)}
+  #cap .m a:hover::after{transform:scaleX(1);transform-origin:0 50%}
+  #ribbon.on{animation:janela-sobe .5s var(--ease) both}
+
+  /* progresso com ponta luminosa */
+  #prog-fill{position:relative;overflow:hidden}
+  #prog-fill::after{content:"";position:absolute;inset:0;background:rgba(255,255,255,.35);animation:janela-brilho 2.2s linear infinite}
+
+  /* splash: cortinas que abrem, título letra a letra */
+  #splash{background:transparent;transition:none;overflow:hidden}
+  #splash::before,#splash::after{content:"";position:absolute;top:0;bottom:0;width:50.5%;background:var(--bg);z-index:-1}
+  #splash::before{left:0;border-right:1px solid rgba(224,165,38,.35)}
+  #splash::after{right:0;border-left:1px solid rgba(224,165,38,.35)}
+  #splash.off{opacity:1}
+  #splash.off::before{animation:janela-cortina-e .95s var(--ease) .1s both}
+  #splash.off::after{animation:janela-cortina-d .95s var(--ease) .1s both}
+  #splash.off>*{opacity:0;transform:translateY(-14px);transition:opacity .35s ease,transform .35s ease}
+  #splash .t{font-size:clamp(54px,9vw,84px);line-height:1;display:flex}
+  #splash .t span{display:inline-block;animation:janela-letra .85s var(--ease) both}
+  #splash .t span:nth-child(1){animation-delay:.05s}#splash .t span:nth-child(2){animation-delay:.13s}
+  #splash .t span:nth-child(3){animation-delay:.21s}#splash .t span:nth-child(4){animation-delay:.29s}
+  #splash .t span:nth-child(5){animation-delay:.37s}#splash .t span:nth-child(6){animation-delay:.45s}
+  #splash .logo{animation:janela-sobe .8s var(--ease) both}
+  #splash .logo svg{width:84px;height:84px}
+  #splash .s{animation:janela-sobe .8s var(--ease) .55s both;font-size:14.5px;letter-spacing:.02em}
+  #splash .spin{animation:rot 1s linear infinite,janela-sobe .8s var(--ease) .7s both}
+
+  /* modais com mola e itens em cascata */
+  .sheet{animation:pop .38s cubic-bezier(.22,1.4,.36,1)}
+  .sheet h2{font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:26px}
+  .mitem{transition:border-color .16s var(--ease),background-color .16s var(--ease),transform .22s var(--ease)}
+  .mitem:hover{transform:translateY(-2px)}
+  .fcard{transition:transform .3s var(--ease),border-color .2s var(--ease)}
+  .fcard:hover{transform:translateY(-3px);border-color:rgba(224,165,38,.5)}
+  .fcard img{transition:transform .6s var(--ease)}
+  .fcard:hover img{transform:scale(1.06)}
+  .btn.primary{position:relative;overflow:hidden;isolation:isolate}
+  .btn.primary::before{content:"";position:absolute;inset:0;z-index:-1;background:#f3ead9;transform:scaleY(0);transform-origin:50% 100%;transition:transform .32s var(--ease)}
+  .btn.primary:hover::before{transform:scaleY(1)}
+  .btn.primary:hover{background:var(--brand)}
+
+  @media (prefers-reduced-motion:reduce){
+    #pic.on,#splash .t span,#ctrl .cbt,header{animation:none!important}
+    #splash.off::before,#splash.off::after{animation:none!important;transform:translateX(-101%)}
+    #splash.off::after{transform:translateX(101%)}
+    #cap::before{transform:scaleY(1)}
+  }
+
 </style>
 </head>
 <body>
@@ -232,7 +320,7 @@
 
 <div id="splash">
   <div class="logo"><svg width="64" height="64" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="4" width="36" height="40" rx="3" fill="none" stroke="#e0a526" stroke-width="3.4"/><path d="M24 4v40M6 26h36" stroke="#e0a526" stroke-width="2.4"/><circle cx="15" cy="15" r="3.6" fill="#f3ead9"/><path d="M6 38l10-8 8 6 8-7 10 9" fill="none" stroke="#f3ead9" stroke-width="2.6" stroke-linejoin="round"/></svg></div>
-  <div class="t">Janela</div>
+  <div class="t" aria-label="Janela"><span>J</span><span>a</span><span>n</span><span>e</span><span>l</span><span>a</span></div>
   <div class="s">buscando uma janela para o mundo no Wikimedia Commons…</div>
   <div class="spin"></div>
 </div>
@@ -646,7 +734,9 @@ function mostrar(c){
   S.cur=c;
   const im=new Image();
   im.onload=()=>{
-    $('#bg').src=c.thumb; $('#pic').src=c.thumb; $('#pic').classList.add('on');
+    $('#bg').src=c.thumb; $('#pic').src=c.thumb;
+    $('#pic').classList.remove('on'); void $('#pic').offsetWidth; /* reinicia a abertura da vidraça */
+    $('#pic').classList.add('on');
     $('#cap').hidden=false; $('#cap').classList.add('on');
     $('#cap-t').textContent=c.title; $('#cap-t').title=c.title;
     $('#cap-m').innerHTML=`${c.ano?c.ano+' · ':''}${esc(c.artist)} · ${esc(c.lic)} · <a href="${c.page}" target="_blank" rel="noopener">Commons ↗</a>`;
@@ -704,6 +794,7 @@ function toggleFav(){
   if(i>=0){ S.favs.splice(i,1); toast('Removido dos favoritos'); }
   else{ S.favs.unshift({...c,quando:Date.now()}); toast('❤ Favoritado'); }
   salvarFavs(); atualizarHeart();
+  const hb=$('#c-heart'); hb.classList.remove('pop'); void hb.offsetWidth; hb.classList.add('pop');
 }
 function atualizarHeart(){ const on=!!(S.cur&&S.favs.some(f=>f.id===S.cur.id)); $('#c-heart').classList.toggle('on', on); $('#c-heart').setAttribute('aria-pressed', String(on)); }
 function renderFavs(){
@@ -789,6 +880,22 @@ recomecar();
   arm(document);
   new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(function(n){ if(n.nodeType===1) arm(n.parentNode||document); }); }); })
     .observe(document.body,{childList:true,subtree:true});
+})();
+
+/* parallax contido do fundo desfocado (desktop, rAF, reduced-motion fora) */
+(function(){
+  if(!window.matchMedia||matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if(!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  var raf=0,tx=0,ty=0;
+  document.addEventListener('pointermove',function(e){
+    tx=(e.clientX/innerWidth-.5)*-16; ty=(e.clientY/innerHeight-.5)*-10;
+    if(raf) return;
+    raf=requestAnimationFrame(function(){
+      raf=0;
+      document.documentElement.style.setProperty('--px',tx.toFixed(1)+'px');
+      document.documentElement.style.setProperty('--py',ty.toFixed(1)+'px');
+    });
+  },{passive:true});
 })();
 </script>
 </body>
