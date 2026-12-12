@@ -27,8 +27,8 @@ try {
 console.log('\n🖼 suíte Imagens Aleatórias\n');
 
 t('index.html carrega no jsdom sem crash', !!dom);
-t('título "Imagens Aleatórias — uma janela para o mundo"', /Imagens Aleatórias/.test(doc ? doc.title : ''));
-t('marca com 🖼 e crédito ao Commons', !!doc.querySelector('.brand') && /Commons/.test(doc.body.textContent));
+t('título Janela', /Janela/.test(doc ? doc.title : ''));
+t('marca Janela (logo SVG) e crédito ao Commons', !!doc.querySelector('.brand') && /Commons/.test(doc.body.textContent));
 t('controles essenciais: pausa, favoritar, link, tela cheia', ['b-pausa','b-fav','b-link','b-full'].every(id => !!doc.querySelector('#' + id)) || /b-pausa|⏸|❤|🔗/.test(html));
 t('seletor de modo/atmosfera existe', /Aleatório/.test(html));
 t('chama a API do Wikimedia Commons', /commons\.wikimedia\.org\/w\/api\.php/.test(html));
@@ -40,17 +40,17 @@ t('dedup de séries "(1).jpg"', /\(\d+\)/.test(html));
 
 /* identidade de galeria */
 t('Instrument Serif na marca/caption (museu)', /Instrument\+Serif/.test(html) && /Instrument Serif/.test(html));
-t('favicon 🖼 data-URI único', (html.match(/rel="icon"/g) || []).length === 1);
-t('vinheta de galeria (foco na foto)', /body::after/.test(html));
+t('favicon logo.svg único', (html.match(/rel="icon"/g) || []).length === 1);
+t('sem vinheta/gradiente/glass (identidade Janela sólida)', !/gradient|backdrop-filter/.test(html));
 t('prefers-reduced-motion respeitado', /prefers-reduced-motion/.test(html));
 
 /* segurança */
 t('sem segredo no código', !/ghp_[A-Za-z0-9]{20,}|sk-or-v1-|sk-ant-|vcp_[A-Za-z0-9]{20,}/.test(html));
 
 console.log('\n══════════════════════════');
-t('piso: seleção na identidade', html.includes('::selection{background:rgba(124,140,255,.32)'));
+t('piso: seleção na identidade', html.includes('::selection{background:rgba(224,165,38,.32)'));
 t('piso: foco visível', html.includes(':focus-visible{outline:2px solid var(--brand)'));
-t('piso: scrollbar temático', html.includes('scrollbar-color:rgba(124,140,255,.35)'));
+t('piso: scrollbar temático', html.includes('scrollbar-color:rgba(224,165,38,.35)'));
 t('piso: placeholders legíveis', html.includes('::placeholder{color:var(--muted)'));
 t('piso: meta description', html.includes('<meta name="description"'));
 console.log(`RESULTADO: ${ok} ✓ / ${fail} ✗ ${fail === 0 ? '— GALERIA ÍNTEGRA 🖼' : '— HÁ REGRESSÕES!'}`);

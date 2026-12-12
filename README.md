@@ -1,6 +1,8 @@
 [🇧🇷 Português](README.pt-BR.md)
 
-# 🖼️ Random Images
+# Janela — Random Images
+
+<img src="logo.svg" width="72" alt="Janela logo">
 
 [![tests](https://github.com/lucasgabrieldevgg/imagens-aleatorias/actions/workflows/ci.yml/badge.svg)](https://github.com/lucasgabrieldevgg/imagens-aleatorias/actions/workflows/ci.yml)
 
@@ -54,6 +56,6 @@ MIT — see [LICENSE](LICENSE).
 ## Development
 ```bash
 npm ci
-npm test   # 14-check suite (jsdom)
+npm test   # 19-check suite (jsdom)
 ```
 Tests run on push via GitHub Actions.

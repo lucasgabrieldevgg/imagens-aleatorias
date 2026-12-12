@@ -3,38 +3,37 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0b0e14">
-<title>Imagens Aleatórias — uma janela para o mundo</title>
+<meta name="theme-color" content="#171310">
+<title>Janela — imagens aleatórias do Wikimedia Commons</title>
     <meta name="description" content="Uma janela aleatória pro mundo: fotos livres do Wikimedia Commons com contexto — recarregue e descubra.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0e14'/%3E%3Ctext x='32' y='45' font-size='32' text-anchor='middle'%3E%F0%9F%96%BC%EF%B8%8F%3C/text%3E%3C/svg%3E"/>
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
 <style>
   :root{
-    --bg:#0b0e14; --ink:#eef1f7; --muted:#9aa5b5;
-    --glass:rgba(13,17,26,.72); --line:rgba(255,255,255,.09);
-    --brand:#7c8cff; --heart:#ff5d73; --ok:#3fb950;
+    --bg:#171310; --ink:#f3ead9; --muted:#b8a88f;
+    --glass:#211b15; --line:rgba(243,234,217,.16);
+    --brand:#e0a526; --heart:#ff5d73; --ok:#3fb950;
     --shadow:0 10px 40px rgba(0,0,0,.55);
   }
   *{box-sizing:border-box}
   /* piso de acabamento: superfícies do navegador na identidade */
-  ::selection{background:rgba(124,140,255,.32);color:#fff}
+  ::selection{background:rgba(224,165,38,.32);color:#fff}
   :focus-visible{outline:2px solid var(--brand);outline-offset:2px;border-radius:8px}
-  html{scrollbar-color:rgba(124,140,255,.35) transparent;scrollbar-width:thin}
+  html{scrollbar-color:rgba(224,165,38,.35) transparent;scrollbar-width:thin}
   ::-webkit-scrollbar{width:10px}
   ::-webkit-scrollbar-track{background:transparent}
-  ::-webkit-scrollbar-thumb{background:rgba(124,140,255,.35);border-radius:99px;border:2px solid var(--bg)}
+  ::-webkit-scrollbar-thumb{background:rgba(224,165,38,.35);border-radius:99px;border:2px solid var(--bg)}
   input::placeholder,textarea::placeholder{color:var(--muted);opacity:.75}
   html,body{height:100%}
   body{margin:0;background:var(--bg);color:var(--ink);overflow:hidden;
     font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,Helvetica,Arial,sans-serif;
   .brand,.legenda b,.vibe-titulo{font-family:'Instrument Serif',Georgia,'Times New Roman',serif;font-weight:400;letter-spacing:.01em}
-  .brand{font-size:16.5px}
-  body::after{content:'';position:fixed;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 40%,transparent 55%,rgba(4,6,10,.55));z-index:0}
-    -webkit-font-smoothing:antialiased;user-select:none}
+  .brand{font-size:21px}
+      -webkit-font-smoothing:antialiased;user-select:none}
   button{font:inherit;cursor:pointer;color:inherit;background:none;border:0}
-  button:focus-visible,input:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(124,140,255,.35)}
+  button:focus-visible,input:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(224,165,38,.35)}
   svg{flex-shrink:0}
 
   /* ─── imagens ─── */
@@ -47,21 +46,17 @@
 
   /* ─── topbar ─── */
   header{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;gap:10px;
-    padding:10px 14px;background:linear-gradient(rgba(5,8,14,.75),transparent);
-    -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-  .brand{font-weight:800;font-size:14.5px;letter-spacing:-.01em;white-space:nowrap;
+    padding:10px 14px;background:rgba(23,19,16,.88);border-bottom:1px solid var(--line);font-size:14.5px;letter-spacing:-.01em;white-space:nowrap;
     display:flex;align-items:center;gap:7px}
   .brand small{color:var(--muted);font-weight:500}
   @media (max-width:640px){ .brand small{display:none} }
-  #chip-modo{border:1px solid var(--line);background:var(--glass);-webkit-backdrop-filter:blur(10px);
-    backdrop-filter:blur(10px);border-radius:999px;padding:8px 15px;font-size:13.5px;font-weight:700;
+  #chip-modo{border:1px solid var(--line);background:var(--glass);border-radius:999px;padding:8px 15px;font-size:13.5px;font-weight:700;
     display:flex;align-items:center;gap:8px;transition:.15s;max-width:52vw}
   #chip-modo:hover{border-color:rgba(255,255,255,.25)}
   #chip-modo .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   #chip-modo .caret{color:var(--muted);font-size:11px}
   .hbtns{margin-left:auto;display:flex;gap:7px}
   .hbtn{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--glass);
-    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
     display:inline-flex;align-items:center;justify-content:center;transition:.15s;position:relative}
   .hbtn:hover{border-color:rgba(255,255,255,.25);transform:translateY(-1px)}
   .cnt{position:absolute;top:-6px;right:-6px;background:var(--heart);color:#fff;font-size:10px;font-weight:800;
@@ -69,7 +64,7 @@
 
   /* ─── loading pill ─── */
   #loading{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:15;
-    background:var(--glass);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+    background:var(--glass);
     border:1px solid var(--line);border-radius:14px;padding:14px 20px;box-shadow:var(--shadow);
     display:flex;align-items:center;gap:12px;font-size:13.5px;color:var(--muted)}
   #loading[hidden]{display:none}
@@ -79,22 +74,21 @@
 
   /* ─── barra de progresso ─── */
   #prog{position:fixed;left:0;right:0;bottom:0;height:4px;z-index:14;background:rgba(255,255,255,.07)}
-  #prog-fill{height:100%;width:0%;background:linear-gradient(90deg,#5b7cfa,#7c5cfc);
-    box-shadow:0 0 10px rgba(124,140,255,.6)}
+  #prog-fill{height:100%;width:0%;background:var(--brand);
+    box-shadow:0 0 10px rgba(224,165,38,.6)}
 
   /* ─── ribbon anemoia ─── */
   #ribbon{position:fixed;left:50%;transform:translateX(-50%);bottom:148px;z-index:10;
-    background:rgba(124,92,252,.16);border:1px solid rgba(124,92,252,.4);color:#c9c0ff;
-    font-size:12px;font-weight:600;border-radius:999px;padding:6px 14px;display:none;
-    -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);text-align:center;max-width:92vw}
+    background:#2a2113;border:1px solid rgba(224,165,38,.45);color:#f0d9a0;
+    font-size:12px;font-weight:600;border-radius:999px;padding:6px 14px;display:none;text-align:center;max-width:92vw}
   #ribbon.on{display:block;animation:up .3s ease}
 
   /* ─── legenda ─── */
-  #cap{position:fixed;left:50%;transform:translateX(-50%);bottom:88px;z-index:10;width:min(680px,calc(100vw - 20px));
-    background:var(--glass);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
-    border:1px solid var(--line);border-radius:14px;padding:12px 16px;box-shadow:var(--shadow);
-    opacity:0;transition:opacity .5s ease}
-  #cap.on{opacity:1}
+  #cap{position:fixed;left:20px;bottom:88px;z-index:10;width:min(560px,calc(100vw - 40px));border-left:3px solid var(--brand);
+    background:var(--glass);
+    border:1px solid var(--line);border-radius:4px;padding:12px 16px;box-shadow:var(--shadow);
+    opacity:0;transform:translateY(8px);transition:opacity .5s ease,transform .5s ease}
+  #cap.on{opacity:1;transform:none}
   #cap .t{font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:16.5px;letter-spacing:.01em;overflow:hidden;text-overflow:ellipsis;
     white-space:nowrap}
   #cap .m{font-size:12.5px;color:var(--muted);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -102,9 +96,9 @@
   #cap .m a:hover{text-decoration:underline}
 
   /* ─── controles ─── */
-  #ctrl{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:12;display:flex;gap:8px}
+  #ctrl{position:fixed;right:20px;bottom:18px;z-index:12;display:flex;gap:8px}
+  @media (max-width:640px){ #ctrl{left:50%;right:auto;transform:translateX(-50%)} #cap{left:10px} }
   .cbt{width:46px;height:46px;border-radius:14px;border:1px solid var(--line);background:var(--glass);
-    -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
     display:inline-flex;align-items:center;justify-content:center;transition:.15s;box-shadow:var(--shadow)}
   .cbt:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.28)}
   .cbt:active{transform:translateY(0)}
@@ -118,51 +112,51 @@
     align-items:center;justify-content:center;gap:16px;transition:opacity .5s ease}
   #splash.off{opacity:0;pointer-events:none}
   #splash .logo{font-size:34px}
-  #splash .t{font-weight:800;font-size:19px;letter-spacing:-.02em}
+  #splash .t{font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:34px;letter-spacing:.01em}
   #splash .s{color:var(--muted);font-size:13.5px}
 
   /* ─── modais ─── */
-  .modal{position:fixed;inset:0;background:rgba(2,4,10,.6);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  .modal{position:fixed;inset:0;background:rgba(12,9,6,.72);
     display:flex;align-items:center;justify-content:center;padding:16px;z-index:50;animation:fade .15s ease}
   .modal[hidden]{display:none}
   @keyframes fade{from{opacity:0}to{opacity:1}}
-  .sheet{background:#11151f;border:1px solid var(--line);border-radius:18px;max-width:600px;width:100%;
+  .sheet{background:#1e1812;border:1px solid var(--line);border-radius:18px;max-width:600px;width:100%;
     max-height:86vh;overflow:auto;padding:20px;box-shadow:var(--shadow);animation:pop .18s ease}
   @keyframes pop{from{opacity:0;transform:scale(.96) translateY(8px)}to{opacity:1;transform:none}}
   .sheet h2{margin:0 0 4px;font-size:17px}
   .sheet .hint{margin:0 0 14px;color:var(--muted);font-size:13px}
   .sheet label{display:block;font-size:12.5px;font-weight:700;margin:12px 0 5px;color:var(--muted)}
   .sheet input[type=text],.sheet input[type=number],.sheet select{width:100%;border:1px solid var(--line);
-    border-radius:10px;padding:10px;font:inherit;background:#0b0e16;color:var(--ink)}
+    border-radius:10px;padding:10px;font:inherit;background:#171310;color:var(--ink)}
   .sheet .row{display:flex;gap:8px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
   .btn{display:inline-flex;align-items:center;gap:7px;border-radius:10px;padding:9px 16px;font-weight:600;
-    font-size:14px;border:1px solid var(--line);background:#171c28;transition:.15s}
+    font-size:14px;border:1px solid var(--line);background:#2a2118;transition:.15s}
   .btn:hover{border-color:rgba(255,255,255,.25)}
-  .btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+  .btn.primary{background:var(--brand);border-color:var(--brand);color:#171310}
 
   /* menu de modos */
   .msec{margin-bottom:6px}
   .msec-t{font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
     margin:14px 0 8px}
   .mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
-  .mitem{display:flex;align-items:center;gap:9px;border:1px solid var(--line);background:#0d1119;
+  .mitem{display:flex;align-items:center;gap:9px;border:1px solid var(--line);background:#1a1510;
     border-radius:12px;padding:11px 12px;font-size:13.5px;font-weight:600;text-align:left;transition:.15s}
   .mitem:hover{border-color:rgba(255,255,255,.25);transform:translateY(-1px)}
-  .mitem.active{background:rgba(124,140,255,.15);border-color:var(--brand);color:#cdd4ff}
+  .mitem.active{background:rgba(224,165,38,.15);border-color:var(--brand);color:#f0d9a0}
   .mitem .mi{font-size:17px}
 
   /* favoritos */
   #favgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
-  .fcard{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#0b0e16;position:relative}
+  .fcard{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#171310;position:relative}
   .fcard img{width:100%;height:92px;object-fit:cover;display:block}
   .fcard .ft{font-size:11px;color:var(--muted);padding:7px 8px 9px;overflow:hidden;text-overflow:ellipsis;
     white-space:nowrap;display:block}
   .fcard .fx{position:absolute;top:6px;right:6px;width:26px;height:26px;border-radius:8px;
-    background:rgba(5,8,14,.7);display:flex;align-items:center;justify-content:center}
+    background:#171310;display:flex;align-items:center;justify-content:center}
   .fcard .fx:hover{color:var(--heart)}
 
   #toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%) translateY(8px);
-    background:#181f2e;color:#fff;padding:10px 18px;border-radius:999px;font-size:13.5px;font-weight:500;
+    background:#2a2118;color:#f3ead9;padding:10px 18px;border-radius:999px;font-size:13.5px;font-weight:500;
     z-index:99;opacity:0;transition:.25s;pointer-events:none;box-shadow:var(--shadow);border:1px solid var(--line)}
   #toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
   #banner{position:fixed;top:64px;left:50%;transform:translateX(-50%);z-index:30;background:#3d1212;
@@ -171,6 +165,12 @@
   #banner.on{display:block;animation:fade .2s ease}
 
   @media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important} }
+  /* revelação suave (IntersectionObserver; sem JS, tudo visível) */
+  .reveal{opacity:0}
+  .reveal:not(.in){transform:translateY(10px)}
+  .reveal.in{opacity:1;transition:opacity .5s ease,transform .5s ease}
+  @media (prefers-reduced-motion:reduce){ .reveal{opacity:1} .reveal:not(.in){transform:none} }
+
 </style>
 </head>
 <body>
@@ -179,8 +179,8 @@
 <img id="pic" alt="imagem aleatória do Wikimedia Commons" referrerpolicy="no-referrer">
 
 <header>
-  <div class="brand">🖼 <span>Imagens Aleatórias</span> <small>· Wikimedia Commons</small></div>
-  <button id="chip-modo" title="Escolher modo">🎲 <span class="n">Aleatório</span> <span class="caret">▼</span></button>
+  <div class="brand"><svg width="22" height="22" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="4" width="36" height="40" rx="3" fill="none" stroke="#e0a526" stroke-width="3.4"/><path d="M24 4v40M6 26h36" stroke="#e0a526" stroke-width="2.4"/><circle cx="15" cy="15" r="3.6" fill="#f3ead9"/><path d="M6 38l10-8 8 6 8-7 10 9" fill="none" stroke="#f3ead9" stroke-width="2.6" stroke-linejoin="round"/></svg> <span>Janela</span> <small>· imagens aleatórias do Wikimedia Commons</small></div>
+  <button id="chip-modo" title="Escolher modo"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg> <span class="n">Aleatório</span> <span class="caret">▼</span></button>
   <div class="hbtns">
     <button id="btn-favs" class="hbtn" title="Meus favoritos" aria-label="Favoritos">
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
@@ -194,7 +194,7 @@
 
 <div id="banner"></div>
 <div id="loading" hidden><div class="spin"></div><div class="lt">buscando imagens…</div></div>
-<div id="ribbon">🎞️ anemoia — lugares vazios que guardam a memória de quem um dia os encheu</div>
+<div id="ribbon">anemoia — lugares vazios que guardam a memória de quem um dia os encheu</div>
 
 <div id="cap" hidden>
   <div class="t" id="cap-t">—</div>
@@ -223,8 +223,8 @@
 <div id="prog"><div id="prog-fill"></div></div>
 
 <div id="splash">
-  <div class="logo">🖼️</div>
-  <div class="t">Imagens Aleatórias</div>
+  <div class="logo"><svg width="64" height="64" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="4" width="36" height="40" rx="3" fill="none" stroke="#e0a526" stroke-width="3.4"/><path d="M24 4v40M6 26h36" stroke="#e0a526" stroke-width="2.4"/><circle cx="15" cy="15" r="3.6" fill="#f3ead9"/><path d="M6 38l10-8 8 6 8-7 10 9" fill="none" stroke="#f3ead9" stroke-width="2.6" stroke-linejoin="round"/></svg></div>
+  <div class="t">Janela</div>
   <div class="s">buscando uma janela para o mundo no Wikimedia Commons…</div>
   <div class="spin"></div>
 </div>
@@ -232,7 +232,7 @@
 <!-- ══ MENU DE MODOS ══ -->
 <div id="m-modos" class="modal" hidden>
   <div class="sheet">
-    <h2>🎛️ Modos</h2>
+    <h2>Modos</h2>
     <p class="hint">Cada modo busca exatamente o que promete. Escolha por clima, tempo, natureza, lugar… ou o seu tema.</p>
     <div id="menu-lista"></div>
     <div class="row"><button id="modos-close" class="btn primary">Fechar</button></div>
@@ -262,7 +262,7 @@
 <!-- ══ favoritos ══ -->
 <div id="m-favs" class="modal" hidden>
   <div class="sheet">
-    <h2>❤️ Meus favoritos</h2>
+    <h2>Meus favoritos</h2>
     <p class="hint">Salvos neste navegador. O modo <b>“Parecidos”</b> usa as categorias destas imagens no Commons para achar parecidas.</p>
     <div id="favgrid"></div>
     <div class="row"><button id="favs-close" class="btn">Fechar</button></div>
@@ -272,7 +272,7 @@
 <!-- ══ configurações ══ -->
 <div id="m-config" class="modal" hidden>
   <div class="sheet">
-    <h2>⚙️ Configurações</h2>
+    <h2>Configurações</h2>
     <p class="hint">Imagens: <b>Wikimedia Commons</b> (milhões de fotos livres). Autor e licença exibidos em cada imagem.</p>
     <label>Passagem automática</label>
     <select id="cfg-timer">
@@ -759,6 +759,26 @@ document.addEventListener('touchend',e=>{
 /* ============ boot ============ */
 renderMenu(); renderChip(); salvarFavs();
 recomecar();
+</script>
+<script>
+/* camada visual: revelação suave ao rolar (não altera funcionalidade) */
+(function(){
+  var sel='.mitem,.fcard,.sheet';
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var io=('IntersectionObserver' in window&&!reduce)?new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  },{threshold:.12}):null;
+  function arm(root){
+    root.querySelectorAll(sel).forEach(function(el,i){
+      if(el.dataset.revealArmed) return; el.dataset.revealArmed='1';
+      if(!io){ return; }
+      el.classList.add('reveal'); el.style.transitionDelay=((i%6)*45)+'ms'; io.observe(el);
+    });
+  }
+  arm(document);
+  new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(function(n){ if(n.nodeType===1) arm(n.parentNode||document); }); }); })
+    .observe(document.body,{childList:true,subtree:true});
+})();
 </script>
 </body>
 </html>

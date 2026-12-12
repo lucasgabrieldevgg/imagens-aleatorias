@@ -1,6 +1,8 @@
 [🇺🇸 English](README.md)
 
-# 🖼️ Imagens Aleatórias
+# Janela — Imagens Aleatórias
+
+<img src="logo.svg" width="72" alt="Janela logo">
 
 [![testes](https://github.com/lucasgabrieldevgg/imagens-aleatorias/actions/workflows/ci.yml/badge.svg)](https://github.com/lucasgabrieldevgg/imagens-aleatorias/actions/workflows/ci.yml)
 
