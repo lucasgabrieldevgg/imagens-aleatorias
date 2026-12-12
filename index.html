@@ -268,12 +268,7 @@
   }
 
 </style>
-<!-- fx-mobile: hero espera o primeiro paint (sem JS, nada fica invisivel) -->
-<script>(function(){var d=document.documentElement;d.classList.add('fx-wait');
-function rel(){requestAnimationFrame(function(){requestAnimationFrame(function(){d.classList.remove('fx-wait');});});}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',rel);else rel();
-setTimeout(function(){d.classList.remove('fx-wait');},1600);})();</script>
-<style>html.fx-wait *,html.fx-wait *::before,html.fx-wait *::after{animation-play-state:paused!important}</style>
+<!-- causa-raiz 20261212b: sem gate JS universal (fx-wait removido) — loops de assinatura rodam desde o primeiro paint, mesmo se rAF/timer/JS falhar; entrada usa animation-delay; prefers-reduced-motion continua desligando. -->
 </head>
 <body>
 
@@ -1095,5 +1090,7 @@ body::after{content:"";position:fixed;top:-12vh;bottom:-12vh;left:0;width:34vw;m
 @media (prefers-reduced-motion:reduce){body::after{display:none}#pic.on,.brand svg circle{animation:none!important}}
 
 </style>
+<style>/* causa-raiz 20261212b: loops da primeira dobra nunca pausados por gate JS */
+@media (prefers-reduced-motion:no-preference){body::after,#pic.on,.brand svg circle{animation-play-state:running}}</style>
 </body>
 </html>
