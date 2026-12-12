@@ -16,6 +16,7 @@
     --glass:#211b15; --line:rgba(243,234,217,.16);
     --brand:#e0a526; --heart:#ff5d73; --ok:#3fb950;
     --shadow:0 10px 40px rgba(0,0,0,.55);
+    --ease:cubic-bezier(.22,1,.36,1); --heart-strong:#c2183a;
   }
   *{box-sizing:border-box}
   /* piso de acabamento: superfícies do navegador na identidade */
@@ -25,15 +26,16 @@
   ::-webkit-scrollbar{width:10px}
   ::-webkit-scrollbar-track{background:transparent}
   ::-webkit-scrollbar-thumb{background:rgba(224,165,38,.35);border-radius:99px;border:2px solid var(--bg)}
-  input::placeholder,textarea::placeholder{color:var(--muted);opacity:.75}
+  input::placeholder,textarea::placeholder{color:var(--muted);opacity:1}
   html,body{height:100%}
   body{margin:0;background:var(--bg);color:var(--ink);overflow:hidden;
-    font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,Helvetica,Arial,sans-serif;
+    font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;user-select:none}
   .brand,.legenda b,.vibe-titulo{font-family:'Instrument Serif',Georgia,'Times New Roman',serif;font-weight:400;letter-spacing:.01em}
   .brand{font-size:21px}
-      -webkit-font-smoothing:antialiased;user-select:none}
   button{font:inherit;cursor:pointer;color:inherit;background:none;border:0}
-  button:focus-visible,input:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(224,165,38,.35)}
+  button:disabled{cursor:not-allowed;opacity:.55}
+  button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
   svg{flex-shrink:0}
 
   /* ─── imagens ─── */
@@ -49,18 +51,20 @@
     padding:10px 14px;background:rgba(23,19,16,.88);border-bottom:1px solid var(--line);font-size:14.5px;letter-spacing:-.01em;white-space:nowrap;
     display:flex;align-items:center;gap:7px}
   .brand small{color:var(--muted);font-weight:500}
-  @media (max-width:640px){ .brand small{display:none} }
-  #chip-modo{border:1px solid var(--line);background:var(--glass);border-radius:999px;padding:8px 15px;font-size:13.5px;font-weight:700;
-    display:flex;align-items:center;gap:8px;transition:.15s;max-width:52vw}
-  #chip-modo:hover{border-color:rgba(255,255,255,.25)}
+  @media (max-width:640px){ .brand small{display:none} header{gap:8px;padding:10px} #chip-modo{max-width:36vw;padding:8px 12px} }
+  #chip-modo{border:1px solid var(--line);background:var(--glass);border-radius:999px;padding:8px 15px;min-height:44px;font-size:13.5px;font-weight:700;
+    display:flex;align-items:center;gap:8px;transition:border-color .16s var(--ease),background-color .16s var(--ease),transform .12s var(--ease);max-width:52vw}
+  #chip-modo:hover{border-color:rgba(255,255,255,.32);background:#2a2118}
+  #chip-modo:active{transform:scale(.98)}
   #chip-modo .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  #chip-modo .caret{color:var(--muted);font-size:11px}
+  #chip-modo .caret{color:var(--muted);font-size:12px}
   .hbtns{margin-left:auto;display:flex;gap:7px}
-  .hbtn{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--glass);
-    display:inline-flex;align-items:center;justify-content:center;transition:.15s;position:relative}
-  .hbtn:hover{border-color:rgba(255,255,255,.25);transform:translateY(-1px)}
-  .cnt{position:absolute;top:-6px;right:-6px;background:var(--heart);color:#fff;font-size:10px;font-weight:800;
-    min-width:16px;height:16px;border-radius:99px;display:flex;align-items:center;justify-content:center;padding:0 4px}
+  .hbtn{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--glass);
+    display:inline-flex;align-items:center;justify-content:center;transition:border-color .16s var(--ease),background-color .16s var(--ease),transform .12s var(--ease);position:relative}
+  .hbtn:hover{border-color:rgba(255,255,255,.32);background:#2a2118;transform:translateY(-1px)}
+  .hbtn:active{transform:scale(.97)}
+  .cnt{position:absolute;top:-6px;right:-6px;background:var(--heart-strong);color:#fff;font-size:11px;font-weight:800;
+    min-width:18px;height:18px;border-radius:99px;display:flex;align-items:center;justify-content:center;padding:0 4px}
 
   /* ─── loading pill ─── */
   #loading{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:15;
@@ -80,7 +84,7 @@
   /* ─── ribbon anemoia ─── */
   #ribbon{position:fixed;left:50%;transform:translateX(-50%);bottom:148px;z-index:10;
     background:#2a2113;border:1px solid rgba(224,165,38,.45);color:#f0d9a0;
-    font-size:12px;font-weight:600;border-radius:999px;padding:6px 14px;display:none;text-align:center;max-width:92vw}
+    font-size:12.5px;font-weight:600;border-radius:999px;padding:6px 14px;display:none;text-align:center;max-width:92vw}
   #ribbon.on{display:block;animation:up .3s ease}
 
   /* ─── legenda ─── */
@@ -91,21 +95,21 @@
   #cap.on{opacity:1;transform:none}
   #cap .t{font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:16.5px;letter-spacing:.01em;overflow:hidden;text-overflow:ellipsis;
     white-space:nowrap}
-  #cap .m{font-size:12.5px;color:var(--muted);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  #cap .m a{color:var(--brand);text-decoration:none;font-weight:600}
+  #cap .m{font-size:13px;line-height:1.45;color:var(--muted);margin-top:3px;max-width:58ch;text-wrap:pretty}
+  #cap .m a{color:var(--brand);text-decoration:underline;text-underline-offset:2px;font-weight:600;padding:2px 0}
   #cap .m a:hover{text-decoration:underline}
 
   /* ─── controles ─── */
   #ctrl{position:fixed;right:20px;bottom:18px;z-index:12;display:flex;gap:8px}
   @media (max-width:640px){ #ctrl{left:50%;right:auto;transform:translateX(-50%)} #cap{left:10px} }
   .cbt{width:46px;height:46px;border-radius:14px;border:1px solid var(--line);background:var(--glass);
-    display:inline-flex;align-items:center;justify-content:center;transition:.15s;box-shadow:var(--shadow)}
-  .cbt:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.28)}
-  .cbt:active{transform:translateY(0)}
+    display:inline-flex;align-items:center;justify-content:center;transition:border-color .16s var(--ease),background-color .16s var(--ease),transform .12s var(--ease);box-shadow:var(--shadow)}
+  .cbt:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.32);background:#2a2118}
+  .cbt:active{transform:scale(.97)}
   .cbt.heart.on{color:var(--heart)}
   .cbt.heart.on svg{fill:var(--heart)}
   .cbt svg{pointer-events:none}
-  @media (max-width:420px){ .cbt{width:42px;height:42px;border-radius:12px} #cap{bottom:78px} #ribbon{bottom:136px} }
+  @media (max-width:420px){ .cbt{width:44px;height:44px;border-radius:12px} #cap{bottom:78px} #ribbon{bottom:136px} }
 
   /* ─── splash ─── */
   #splash{position:fixed;inset:0;z-index:40;background:var(--bg);display:flex;flex-direction:column;
@@ -124,14 +128,16 @@
     max-height:86vh;overflow:auto;padding:20px;box-shadow:var(--shadow);animation:pop .18s ease}
   @keyframes pop{from{opacity:0;transform:scale(.96) translateY(8px)}to{opacity:1;transform:none}}
   .sheet h2{margin:0 0 4px;font-size:17px}
-  .sheet .hint{margin:0 0 14px;color:var(--muted);font-size:13px}
+  .sheet .hint{margin:0 0 14px;color:var(--muted);font-size:13.5px;line-height:1.5;max-width:60ch;text-wrap:pretty}
   .sheet label{display:block;font-size:12.5px;font-weight:700;margin:12px 0 5px;color:var(--muted)}
-  .sheet input[type=text],.sheet input[type=number],.sheet select{width:100%;border:1px solid var(--line);
-    border-radius:10px;padding:10px;font:inherit;background:#171310;color:var(--ink)}
+  .sheet input[type=text],.sheet input[type=number],.sheet select{width:100%;min-height:44px;border:1px solid var(--line);
+    border-radius:10px;padding:10px 12px;font:inherit;font-size:16px;background:#171310;color:var(--ink)}
   .sheet .row{display:flex;gap:8px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
-  .btn{display:inline-flex;align-items:center;gap:7px;border-radius:10px;padding:9px 16px;font-weight:600;
-    font-size:14px;border:1px solid var(--line);background:#2a2118;transition:.15s}
-  .btn:hover{border-color:rgba(255,255,255,.25)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:10px;padding:9px 16px;min-height:44px;font-weight:600;
+    font-size:14px;border:1px solid var(--line);background:#2a2118;transition:border-color .16s var(--ease),background-color .16s var(--ease),transform .12s var(--ease)}
+  .btn:hover{border-color:rgba(255,255,255,.32);background:#33281b}
+  .btn:active{transform:scale(.98)}
+  .btn.primary:hover{background:#efb93e;border-color:#efb93e}
   .btn.primary{background:var(--brand);border-color:var(--brand);color:#171310}
 
   /* menu de modos */
@@ -140,8 +146,9 @@
     margin:14px 0 8px}
   .mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
   .mitem{display:flex;align-items:center;gap:9px;border:1px solid var(--line);background:#1a1510;
-    border-radius:12px;padding:11px 12px;font-size:13.5px;font-weight:600;text-align:left;transition:.15s}
-  .mitem:hover{border-color:rgba(255,255,255,.25);transform:translateY(-1px)}
+    border-radius:12px;padding:11px 12px;min-height:48px;font-size:13.5px;font-weight:600;text-align:left;transition:border-color .16s var(--ease),background-color .16s var(--ease),transform .12s var(--ease)}
+  .mitem:hover{border-color:rgba(255,255,255,.32);background:#211a13;transform:translateY(-1px)}
+  .mitem:active{transform:scale(.98)}
   .mitem.active{background:rgba(224,165,38,.15);border-color:var(--brand);color:#f0d9a0}
   .mitem .mi{font-size:17px}
 
@@ -149,15 +156,15 @@
   #favgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
   .fcard{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#171310;position:relative}
   .fcard img{width:100%;height:92px;object-fit:cover;display:block}
-  .fcard .ft{font-size:11px;color:var(--muted);padding:7px 8px 9px;overflow:hidden;text-overflow:ellipsis;
+  .fcard .ft{font-size:12px;color:var(--muted);padding:7px 8px 9px;overflow:hidden;text-overflow:ellipsis;
     white-space:nowrap;display:block}
-  .fcard .fx{position:absolute;top:6px;right:6px;width:26px;height:26px;border-radius:8px;
-    background:#171310;display:flex;align-items:center;justify-content:center}
+  .fcard .fx{position:absolute;top:0;right:0;width:44px;height:44px;border-radius:0 12px 0 12px;
+    background:rgba(23,19,16,.82);display:flex;align-items:center;justify-content:center;font-size:13px}
   .fcard .fx:hover{color:var(--heart)}
 
   #toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%) translateY(8px);
     background:#2a2118;color:#f3ead9;padding:10px 18px;border-radius:999px;font-size:13.5px;font-weight:500;
-    z-index:99;opacity:0;transition:.25s;pointer-events:none;box-shadow:var(--shadow);border:1px solid var(--line)}
+    z-index:99;opacity:0;transition:opacity .2s var(--ease),transform .2s var(--ease);pointer-events:none;box-shadow:var(--shadow);border:1px solid var(--line)}
   #toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
   #banner{position:fixed;top:64px;left:50%;transform:translateX(-50%);z-index:30;background:#3d1212;
     border:1px solid #7f1d1d;color:#fecaca;font-size:13px;padding:9px 16px;border-radius:12px;
@@ -180,7 +187,7 @@
 
 <header>
   <div class="brand"><svg width="22" height="22" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="4" width="36" height="40" rx="3" fill="none" stroke="#e0a526" stroke-width="3.4"/><path d="M24 4v40M6 26h36" stroke="#e0a526" stroke-width="2.4"/><circle cx="15" cy="15" r="3.6" fill="#f3ead9"/><path d="M6 38l10-8 8 6 8-7 10 9" fill="none" stroke="#f3ead9" stroke-width="2.6" stroke-linejoin="round"/></svg> <span>Janela</span> <small>· imagens aleatórias do Wikimedia Commons</small></div>
-  <button id="chip-modo" title="Escolher modo"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg> <span class="n">Aleatório</span> <span class="caret">▼</span></button>
+  <button id="chip-modo" title="Escolher modo" aria-haspopup="dialog" aria-label="Escolher modo de imagens"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg> <span class="n">Aleatório</span> <span class="caret">▼</span></button>
   <div class="hbtns">
     <button id="btn-favs" class="hbtn" title="Meus favoritos" aria-label="Favoritos">
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
@@ -192,8 +199,8 @@
   </div>
 </header>
 
-<div id="banner"></div>
-<div id="loading" hidden><div class="spin"></div><div class="lt">buscando imagens…</div></div>
+<div id="banner" role="alert"></div>
+<div id="loading" role="status" aria-live="polite" hidden><div class="spin"></div><div class="lt">buscando imagens…</div></div>
 <div id="ribbon">anemoia — lugares vazios que guardam a memória de quem um dia os encheu</div>
 
 <div id="cap" hidden>
@@ -205,11 +212,11 @@
   <button id="c-next" class="cbt" title="Próxima [→]" aria-label="Próxima">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M5.59 7.41 10.18 12l-4.59 4.59L7 18l6-6-6-6zM16 6h2v12h-2z"/></svg>
   </button>
-  <button id="c-play" class="cbt" title="Pausar/retomar [P]" aria-label="Pausar">
+  <button id="c-play" class="cbt" title="Pausar/retomar [P]" aria-label="Pausar passagem automática" aria-pressed="false">
     <svg id="ic-pause" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1.2"/><rect x="14" y="4" width="4" height="16" rx="1.2"/></svg>
     <svg id="ic-play" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="display:none"><path d="M8 5.14v13.72c0 .8.87 1.3 1.56.88l11-6.86a1.04 1.04 0 0 0 0-1.76l-11-6.86A1.04 1.04 0 0 0 8 5.14z"/></svg>
   </button>
-  <button id="c-heart" class="cbt heart" title="Favoritar [L]" aria-label="Favoritar">
+  <button id="c-heart" class="cbt heart" title="Favoritar [L]" aria-label="Favoritar imagem atual" aria-pressed="false">
     <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
   </button>
   <button id="c-link" class="cbt" title="Copiar link da página original" aria-label="Copiar link">
@@ -220,7 +227,7 @@
   </button>
 </div>
 
-<div id="prog"><div id="prog-fill"></div></div>
+<div id="prog" aria-hidden="true"><div id="prog-fill"></div></div>
 
 <div id="splash">
   <div class="logo"><svg width="64" height="64" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="4" width="36" height="40" rx="3" fill="none" stroke="#e0a526" stroke-width="3.4"/><path d="M24 4v40M6 26h36" stroke="#e0a526" stroke-width="2.4"/><circle cx="15" cy="15" r="3.6" fill="#f3ead9"/><path d="M6 38l10-8 8 6 8-7 10 9" fill="none" stroke="#f3ead9" stroke-width="2.6" stroke-linejoin="round"/></svg></div>
@@ -230,9 +237,9 @@
 </div>
 
 <!-- ══ MENU DE MODOS ══ -->
-<div id="m-modos" class="modal" hidden>
+<div id="m-modos" class="modal" role="dialog" aria-modal="true" aria-labelledby="modos-t" hidden>
   <div class="sheet">
-    <h2>Modos</h2>
+    <h2 id="modos-t">Modos</h2>
     <p class="hint">Cada modo busca exatamente o que promete. Escolha por clima, tempo, natureza, lugar… ou o seu tema.</p>
     <div id="menu-lista"></div>
     <div class="row"><button id="modos-close" class="btn primary">Fechar</button></div>
@@ -240,16 +247,16 @@
 </div>
 
 <!-- ══ entrada (ano / tema) ══ -->
-<div id="m-in" class="modal" hidden>
+<div id="m-in" class="modal" role="dialog" aria-modal="true" aria-labelledby="in-t" hidden>
   <div class="sheet">
     <h2 id="in-t">Modo</h2>
     <p class="hint" id="in-h"></p>
     <div id="in-y" hidden>
-      <label>Ano (1826 a 2025)</label>
+      <label for="in-year">Ano (1826 a 2025)</label>
       <input type="number" id="in-year" min="1826" max="2025" value="1942">
     </div>
     <div id="in-tx" hidden>
-      <label>Tema, lugar, época ou atmosfera</label>
+      <label for="in-term">Tema, lugar, época ou atmosfera</label>
       <input type="text" id="in-term" placeholder="ex.: paris 1900, faróis na neblina, tulipas…">
     </div>
     <div class="row">
@@ -260,9 +267,9 @@
 </div>
 
 <!-- ══ favoritos ══ -->
-<div id="m-favs" class="modal" hidden>
+<div id="m-favs" class="modal" role="dialog" aria-modal="true" aria-labelledby="favs-t" hidden>
   <div class="sheet">
-    <h2>Meus favoritos</h2>
+    <h2 id="favs-t">Meus favoritos</h2>
     <p class="hint">Salvos neste navegador. O modo <b>“Parecidos”</b> usa as categorias destas imagens no Commons para achar parecidas.</p>
     <div id="favgrid"></div>
     <div class="row"><button id="favs-close" class="btn">Fechar</button></div>
@@ -270,11 +277,11 @@
 </div>
 
 <!-- ══ configurações ══ -->
-<div id="m-config" class="modal" hidden>
+<div id="m-config" class="modal" role="dialog" aria-modal="true" aria-labelledby="config-t" hidden>
   <div class="sheet">
-    <h2>Configurações</h2>
+    <h2 id="config-t">Configurações</h2>
     <p class="hint">Imagens: <b>Wikimedia Commons</b> (milhões de fotos livres). Autor e licença exibidos em cada imagem.</p>
-    <label>Passagem automática</label>
+    <label for="cfg-timer">Passagem automática</label>
     <select id="cfg-timer">
       <option value="5">a cada 5 segundos</option>
       <option value="10">a cada 10 segundos</option>
@@ -289,7 +296,7 @@
   </div>
 </div>
 
-<div id="toast"></div>
+<div id="toast" role="status" aria-live="polite"></div>
 
 <script>
 "use strict";
@@ -605,7 +612,7 @@ function renderMenu(){
     <div class="msec"><div class="msec-t">${g.cat}</div>
     <div class="mgrid">${g.modos.map(id=>{
       const m=MODES[id];
-      return `<button class="mitem${id===S.mode?' active':''}" data-m="${id}">
+      return `<button class="mitem${id===S.mode?' active':''}" data-m="${id}" aria-pressed="${id===S.mode}">
         <span class="mi">${m.ic}</span><span>${m.nome}</span></button>`;
     }).join('')}</div></div>`).join('');
   document.querySelectorAll('.mitem').forEach(b=>b.onclick=()=>{ $('#m-modos').hidden=true; selecionar(b.dataset.m); });
@@ -640,7 +647,7 @@ function mostrar(c){
   im.onload=()=>{
     $('#bg').src=c.thumb; $('#pic').src=c.thumb; $('#pic').classList.add('on');
     $('#cap').hidden=false; $('#cap').classList.add('on');
-    $('#cap-t').textContent=c.title;
+    $('#cap-t').textContent=c.title; $('#cap-t').title=c.title;
     $('#cap-m').innerHTML=`${c.ano?c.ano+' · ':''}${esc(c.artist)} · ${esc(c.lic)} · <a href="${c.page}" target="_blank" rel="noopener">Commons ↗</a>`;
     atualizarHeart();
     dispararProgresso();
@@ -676,6 +683,8 @@ function retomarProg(){
 }
 function setAuto(v){
   S.auto=v;
+  $('#c-play').setAttribute('aria-pressed', String(!v));
+  $('#c-play').setAttribute('aria-label', v?'Pausar passagem automática':'Retomar passagem automática');
   $('#ic-pause').style.display=v?'':'none';
   $('#ic-play').style.display=v?'none':'';
   if(v){ retomarProg(); } else { congelarProg(); }
@@ -695,7 +704,7 @@ function toggleFav(){
   else{ S.favs.unshift({...c,quando:Date.now()}); toast('❤ Favoritado'); }
   salvarFavs(); atualizarHeart();
 }
-function atualizarHeart(){ $('#c-heart').classList.toggle('on', !!(S.cur&&S.favs.some(f=>f.id===S.cur.id))); }
+function atualizarHeart(){ const on=!!(S.cur&&S.favs.some(f=>f.id===S.cur.id)); $('#c-heart').classList.toggle('on', on); $('#c-heart').setAttribute('aria-pressed', String(on)); }
 function renderFavs(){
   const g=$('#favgrid');
   if(!S.favs.length){ g.innerHTML='<p class="hint">Nenhum favorito ainda — toque no ❤ numa imagem que te tocar. Depois experimente o modo ❤️ Parecidos.</p>'; return; }
@@ -703,7 +712,7 @@ function renderFavs(){
     <div class="fcard">
       <a href="${f.page}" target="_blank" rel="noopener"><img src="${f.thumb}" alt="${esc(f.title)}" loading="lazy"></a>
       <span class="ft" title="${esc(f.title)}">${esc(f.title)}</span>
-      <button class="fx" data-id="${f.id}" title="Remover">✕</button>
+      <button class="fx" data-id="${f.id}" title="Remover" aria-label="Remover dos favoritos: ${esc(f.title)}">✕</button>
     </div>`).join('');
   g.querySelectorAll('.fx').forEach(b=>b.onclick=()=>{
     S.favs=S.favs.filter(f=>String(f.id)!==b.dataset.id); salvarFavs(); renderFavs(); atualizarHeart();
@@ -741,6 +750,7 @@ $('#in-go').onclick=()=>{
 $('#in-term').addEventListener('keydown',e=>{ if(e.key==='Enter') $('#in-go').click(); });
 $('#in-year').addEventListener('keydown',e=>{ if(e.key==='Enter') $('#in-go').click(); });
 document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){ document.querySelectorAll('.modal:not([hidden])').forEach(m=>m.hidden=true); return; }
   if(e.target.tagName==='INPUT'||e.target.tagName==='SELECT') return;
   if(e.key==='ArrowRight'||e.key===' '){ e.preventDefault(); proxima(); }
   else if(e.key==='f') $('#c-full').click();
