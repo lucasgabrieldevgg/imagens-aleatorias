@@ -4,10 +4,10 @@
 
 <img src="logo.svg" width="72" alt="Janela logo">
 
-[![testes](https://github.com/lucasgabrieldevgg/imagens-aleatorias/actions/workflows/ci.yml/badge.svg)](https://github.com/lucasgabrieldevgg/imagens-aleatorias/actions/workflows/ci.yml)
+[![testes](https://github.com/lucsdevgg/imagens-aleatorias/actions/workflows/ci.yml/badge.svg)](https://github.com/lucsdevgg/imagens-aleatorias/actions/workflows/ci.yml)
 
 **## 🌐 Teste agora
-**https://lucasgabrieldevgg.github.io/imagens-aleatorias** — grátis, sem conta. Favoritos ficam no teu navegador.**
+**https://lucsdevgg.github.io/imagens-aleatorias** — grátis, sem conta. Favoritos ficam no teu navegador.**
 
 > Uma janela aleatória para o mundo: imagens do **Wikimedia Commons** trocando sozinhas, com modos de atmosfera — calmo, animado, histórico, **anemoia**, campos infinitos, lugares que já foram movimentados e hoje estão vazios, abandonados… ou o seu próprio tema.
 

@@ -4,10 +4,10 @@
 
 <img src="logo.svg" width="72" alt="Janela logo">
 
-[![tests](https://github.com/lucasgabrieldevgg/imagens-aleatorias/actions/workflows/ci.yml/badge.svg)](https://github.com/lucasgabrieldevgg/imagens-aleatorias/actions/workflows/ci.yml)
+[![tests](https://github.com/lucsdevgg/imagens-aleatorias/actions/workflows/ci.yml/badge.svg)](https://github.com/lucsdevgg/imagens-aleatorias/actions/workflows/ci.yml)
 
 ## 🌐 Try it now
-**https://lucasgabrieldevgg.github.io/imagens-aleatorias** — free, no account. Favorites stay in your browser.
+**https://lucsdevgg.github.io/imagens-aleatorias** — free, no account. Favorites stay in your browser.
 
 > A random window into the world: **Wikimedia Commons** images changing on their own, with atmosphere modes — calm, lively, historical, **anemoia**, endless fields, places that used to be busy and today are empty, abandoned… or your own theme.
 
