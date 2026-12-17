@@ -1,10 +1,10 @@
 {
-  "name": "imagens-aleatorias",
+  "name": "window",
   "private": true,
   "version": "1.1.0",
-  "description": "Janela — random Wikimedia Commons images with atmosphere modes",
+  "description": "Window \u2014 random Wikimedia Commons images with atmosphere modes (EN/pt-BR)",
   "scripts": {
-    "test": "node tests/imagens_test.cjs"
+    "test": "node tests/window_test.cjs && node tests/i18n_test.cjs"
   },
   "devDependencies": {
     "jsdom": "^29.1.1"

@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#171310">
-<title>Janela — imagens aleatórias do Wikimedia Commons</title>
-    <meta name="description" content="Uma janela aleatória pro mundo: fotos livres do Wikimedia Commons com contexto — recarregue e descubra.">
+<title>Window — random Wikimedia Commons images</title>
+    <meta name="description" content="A random window into the world: free Wikimedia Commons photos with context — reload and discover.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
@@ -51,7 +51,7 @@
     padding:10px 14px;background:rgba(23,19,16,.88);border-bottom:1px solid var(--line);font-size:14.5px;letter-spacing:-.01em;white-space:nowrap;
     display:flex;align-items:center;gap:7px}
   .brand small{color:var(--muted);font-weight:500}
-  @media (max-width:640px){ .brand small{display:none} header{gap:8px;padding:10px} #chip-modo{max-width:36vw;padding:8px 12px} }
+  @media (max-width:640px){ .brand small{display:none} header{gap:5px;padding:10px 8px} #chip-modo{max-width:40vw;padding:8px 9px;gap:6px;font-size:13px} .brand{font-size:16px} .brand svg{width:17px;height:17px} #btn-lang svg{display:none} #btn-lang{padding:0 6px;min-width:38px} .hbtn{width:40px} .hbtns{gap:5px} }
   #chip-modo{border:1px solid var(--line);background:var(--glass);border-radius:999px;padding:8px 15px;min-height:44px;font-size:13.5px;font-weight:700;
     display:flex;align-items:center;gap:8px;transition:border-color .16s var(--ease),background-color .16s var(--ease),transform .12s var(--ease);max-width:52vw}
   #chip-modo:hover{border-color:rgba(255,255,255,.32);background:#2a2118}
@@ -64,6 +64,19 @@
   .hbtn:hover{border-color:rgba(255,255,255,.32);background:#2a2118;transform:translateY(-1px)}
   .hbtn:active{transform:scale(.97)}
   .cnt[hidden]{display:none}
+  #btn-lang{width:auto;min-width:44px;padding:0 11px;gap:6px;font-size:12.5px;font-weight:800;letter-spacing:.04em}
+  #chip-modo{min-width:0}
+  .brand{white-space:nowrap}
+  .lang-sheet{max-width:420px}
+  .lang-opts{display:grid;gap:8px;margin-top:6px}
+  .lang-opt{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid var(--line);
+    background:#1a1510;border-radius:12px;padding:13px 15px;min-height:52px;font-size:15px;font-weight:600;text-align:left;
+    transition:border-color .16s var(--ease),background-color .16s var(--ease),transform .12s var(--ease)}
+  .lang-opt:hover{border-color:rgba(255,255,255,.32);background:#211a13}
+  .lang-opt:active{transform:scale(.98)}
+  .lang-opt .lang-check{color:var(--brand);font-weight:800;opacity:0}
+  .lang-opt[aria-checked="true"]{background:rgba(224,165,38,.15);border-color:var(--brand);color:#f0d9a0}
+  .lang-opt[aria-checked="true"] .lang-check{opacity:1}
   .cnt{position:absolute;top:-6px;right:-6px;background:var(--heart-strong);color:#fff;font-size:11px;font-weight:800;
     min-width:18px;height:18px;border-radius:99px;display:flex;align-items:center;justify-content:center;padding:0 4px}
 
@@ -273,25 +286,29 @@
 <body>
 
 <img id="bg" alt="" aria-hidden="true">
-<img id="pic" alt="imagem aleatória do Wikimedia Commons" referrerpolicy="no-referrer">
+<img id="pic" alt="random Wikimedia Commons image" referrerpolicy="no-referrer">
 
 <header>
-  <div class="brand"><svg width="22" height="22" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="4" width="36" height="40" rx="3" fill="none" stroke="#e0a526" stroke-width="3.4"/><path d="M24 4v40M6 26h36" stroke="#e0a526" stroke-width="2.4"/><circle cx="15" cy="15" r="3.6" fill="#f3ead9"/><path d="M6 38l10-8 8 6 8-7 10 9" fill="none" stroke="#f3ead9" stroke-width="2.6" stroke-linejoin="round"/></svg> <span>Janela</span> <small>· imagens aleatórias do Wikimedia Commons</small></div>
-  <button id="chip-modo" title="Escolher modo" aria-haspopup="dialog" aria-label="Escolher modo de imagens"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg> <span class="n">Aleatório</span> <span class="caret">▼</span></button>
+  <div class="brand"><svg width="22" height="22" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="4" width="36" height="40" rx="3" fill="none" stroke="#e0a526" stroke-width="3.4"/><path d="M24 4v40M6 26h36" stroke="#e0a526" stroke-width="2.4"/><circle cx="15" cy="15" r="3.6" fill="#f3ead9"/><path d="M6 38l10-8 8 6 8-7 10 9" fill="none" stroke="#f3ead9" stroke-width="2.6" stroke-linejoin="round"/></svg> <span id="brand-name">Window</span> <small id="brand-sub">· random Wikimedia Commons images</small></div>
+  <button id="chip-modo" title="Choose mode" aria-haspopup="dialog" aria-label="Choose image mode"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg> <span class="n">Random</span> <span class="caret">▼</span></button>
   <div class="hbtns">
-    <button id="btn-favs" class="hbtn" title="Meus favoritos" aria-label="Favoritos">
+    <button id="btn-lang" class="hbtn" title="Change language" aria-label="Change language" aria-haspopup="dialog">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      <span id="lang-cur">EN</span>
+    </button>
+    <button id="btn-favs" class="hbtn" title="My favorites" aria-label="Favorites">
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
       <span id="favcnt" class="cnt" hidden>0</span>
     </button>
-    <button id="btn-config" class="hbtn" title="Configurações" aria-label="Configurações">
+    <button id="btn-config" class="hbtn" title="Settings" aria-label="Settings">
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
     </button>
   </div>
 </header>
 
 <div id="banner" role="alert"></div>
-<div id="loading" role="status" aria-live="polite" hidden><div class="spin"></div><div class="lt">buscando imagens…</div></div>
-<div id="ribbon">anemoia — lugares vazios que guardam a memória de quem um dia os encheu</div>
+<div id="loading" role="status" aria-live="polite" hidden><div class="spin"></div><div class="lt">looking for images…</div></div>
+<div id="ribbon">anemoia — empty places that keep the memory of those who once filled them</div>
 
 <div id="cap" hidden>
   <div class="t" id="cap-t">—</div>
@@ -299,20 +316,20 @@
 </div>
 
 <div id="ctrl">
-  <button id="c-next" class="cbt" title="Próxima [→]" aria-label="Próxima">
+  <button id="c-next" class="cbt" title="Next [→]" aria-label="Next">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M5.59 7.41 10.18 12l-4.59 4.59L7 18l6-6-6-6zM16 6h2v12h-2z"/></svg>
   </button>
-  <button id="c-play" class="cbt" title="Pausar/retomar [P]" aria-label="Pausar passagem automática" aria-pressed="false">
+  <button id="c-play" class="cbt" title="Pause/resume [P]" aria-label="Pause auto-advance" aria-pressed="false">
     <svg id="ic-pause" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1.2"/><rect x="14" y="4" width="4" height="16" rx="1.2"/></svg>
     <svg id="ic-play" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="display:none"><path d="M8 5.14v13.72c0 .8.87 1.3 1.56.88l11-6.86a1.04 1.04 0 0 0 0-1.76l-11-6.86A1.04 1.04 0 0 0 8 5.14z"/></svg>
   </button>
-  <button id="c-heart" class="cbt heart" title="Favoritar [L]" aria-label="Favoritar imagem atual" aria-pressed="false">
+  <button id="c-heart" class="cbt heart" title="Favorite [L]" aria-label="Favorite current image" aria-pressed="false">
     <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
   </button>
-  <button id="c-link" class="cbt" title="Copiar link da página original" aria-label="Copiar link">
+  <button id="c-link" class="cbt" title="Copy link to the original page" aria-label="Copy link">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
   </button>
-  <button id="c-full" class="cbt" title="Tela cheia [F]" aria-label="Tela cheia">
+  <button id="c-full" class="cbt" title="Fullscreen [F]" aria-label="Fullscreen">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
   </button>
 </div>
@@ -321,37 +338,37 @@
 
 <div id="splash">
   <div class="logo"><svg width="64" height="64" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="4" width="36" height="40" rx="3" fill="none" stroke="#e0a526" stroke-width="3.4"/><path d="M24 4v40M6 26h36" stroke="#e0a526" stroke-width="2.4"/><circle cx="15" cy="15" r="3.6" fill="#f3ead9"/><path d="M6 38l10-8 8 6 8-7 10 9" fill="none" stroke="#f3ead9" stroke-width="2.6" stroke-linejoin="round"/></svg></div>
-  <div class="t" aria-label="Janela"><span>J</span><span>a</span><span>n</span><span>e</span><span>l</span><span>a</span></div>
-  <div class="s">buscando uma janela para o mundo no Wikimedia Commons…</div>
+  <div class="t" id="splash-t" aria-label="Window"><span>W</span><span>i</span><span>n</span><span>d</span><span>o</span><span>w</span></div>
+  <div class="s" id="splash-s">opening a window to the world on Wikimedia Commons…</div>
   <div class="spin"></div>
 </div>
 
 <!-- ══ MENU DE MODOS ══ -->
 <div id="m-modos" class="modal" role="dialog" aria-modal="true" aria-labelledby="modos-t" hidden>
   <div class="sheet">
-    <h2 id="modos-t">Modos</h2>
-    <p class="hint">Cada modo busca exatamente o que promete. Escolha por clima, tempo, natureza, lugar… ou o seu tema.</p>
+    <h2 id="modos-t">Modes</h2>
+    <p class="hint" id="modos-hint">Every mode looks for exactly what it promises. Pick by mood, time, nature, place… or your own theme.</p>
     <div id="menu-lista"></div>
-    <div class="row"><button id="modos-close" class="btn primary">Fechar</button></div>
+    <div class="row"><button id="modos-close" class="btn primary">Close</button></div>
   </div>
 </div>
 
 <!-- ══ entrada (ano / tema) ══ -->
 <div id="m-in" class="modal" role="dialog" aria-modal="true" aria-labelledby="in-t" hidden>
   <div class="sheet">
-    <h2 id="in-t">Modo</h2>
+    <h2 id="in-t">Mode</h2>
     <p class="hint" id="in-h"></p>
     <div id="in-y" hidden>
-      <label for="in-year">Ano (1826 a 2025)</label>
+      <label for="in-year" id="in-year-label">Year (1826 to 2025)</label>
       <input type="number" id="in-year" min="1826" max="2025" value="1942">
     </div>
     <div id="in-tx" hidden>
-      <label for="in-term">Tema, lugar, época ou atmosfera</label>
-      <input type="text" id="in-term" placeholder="ex.: paris 1900, faróis na neblina, tulipas…">
+      <label for="in-term" id="in-term-label">Theme, place, era or atmosphere</label>
+      <input type="text" id="in-term" placeholder="e.g. paris 1900, lighthouses in fog, tulips…">
     </div>
     <div class="row">
-      <button id="in-cancel" class="btn">Cancelar</button>
-      <button id="in-go" class="btn primary">Mostrar imagens</button>
+      <button id="in-cancel" class="btn">Cancel</button>
+      <button id="in-go" class="btn primary">Show images</button>
     </div>
   </div>
 </div>
@@ -359,30 +376,43 @@
 <!-- ══ favoritos ══ -->
 <div id="m-favs" class="modal" role="dialog" aria-modal="true" aria-labelledby="favs-t" hidden>
   <div class="sheet">
-    <h2 id="favs-t">Meus favoritos</h2>
-    <p class="hint">Salvos neste navegador. O modo <b>“Parecidos”</b> usa as categorias destas imagens no Commons para achar parecidas.</p>
+    <h2 id="favs-t">My favorites</h2>
+    <p class="hint" id="favs-hint">Saved in this browser. The <b>“Similar”</b> mode uses these images’ Commons categories to find lookalikes.</p>
     <div id="favgrid"></div>
-    <div class="row"><button id="favs-close" class="btn">Fechar</button></div>
+    <div class="row"><button id="favs-close" class="btn">Close</button></div>
   </div>
 </div>
 
 <!-- ══ configurações ══ -->
 <div id="m-config" class="modal" role="dialog" aria-modal="true" aria-labelledby="config-t" hidden>
   <div class="sheet">
-    <h2 id="config-t">Configurações</h2>
-    <p class="hint">Imagens: <b>Wikimedia Commons</b> (milhões de fotos livres). Autor e licença exibidos em cada imagem.</p>
-    <label for="cfg-timer">Passagem automática</label>
+    <h2 id="config-t">Settings</h2>
+    <p class="hint" id="config-hint">Images: <b>Wikimedia Commons</b> (millions of free photos). Author and license shown on every image.</p>
+    <label for="cfg-timer" id="cfg-timer-label">Auto-advance</label>
     <select id="cfg-timer">
-      <option value="5">a cada 5 segundos</option>
-      <option value="10">a cada 10 segundos</option>
-      <option value="15" selected>a cada 15 segundos</option>
-      <option value="30">a cada 30 segundos</option>
-      <option value="60">a cada 1 minuto</option>
-      <option value="0">desligada (só manual)</option>
+      <option value="5">every 5 seconds</option>
+      <option value="10">every 10 seconds</option>
+      <option value="15" selected>every 15 seconds</option>
+      <option value="30">every 30 seconds</option>
+      <option value="60">every 1 minute</option>
+      <option value="0">off (manual only)</option>
     </select>
-    <label>Atalhos</label>
-    <div class="hint" style="margin:0">→ / espaço = próxima · P = pausar · F = tela cheia · L = favoritar · M = menu de modos</div>
-    <div class="row"><button id="cfg-close" class="btn primary">Fechar</button></div>
+    <label id="cfg-keys-label">Shortcuts</label>
+    <div class="hint" id="cfg-keys" style="margin:0">→ / space = next · P = pause · F = fullscreen · L = favorite · M = mode menu</div>
+    <div class="row"><button id="cfg-close" class="btn primary">Close</button></div>
+  </div>
+</div>
+
+<!-- ══ language picker: first open (English pre-selected) + header button ══ -->
+<div id="m-lang" class="modal" role="dialog" aria-modal="true" aria-labelledby="lang-t" hidden>
+  <div class="sheet lang-sheet">
+    <h2 id="lang-t">Language</h2>
+    <p class="hint" id="lang-hint">Choose your language. You can change it anytime with the button in the header.</p>
+    <div class="lang-opts" role="radiogroup" aria-labelledby="lang-t">
+      <button class="lang-opt" data-lang="en" role="radio" aria-checked="true"><span>English</span><span class="lang-check" aria-hidden="true">✓</span></button>
+      <button class="lang-opt" data-lang="pt-BR" role="radio" aria-checked="false"><span>Português (BR)</span><span class="lang-check" aria-hidden="true">✓</span></button>
+    </div>
+    <div class="row"><button id="lang-close" class="btn">Close</button></div>
   </div>
 </div>
 
@@ -406,46 +436,130 @@ const store={get(k){try{return localStorage.getItem(k);}catch(e){return null;}},
              set(k,v){try{localStorage.setItem(k,v);}catch(e){}},
              getJ(k){try{return JSON.parse(this.get(k)||'[]');}catch(e){return [];}}};
 
+/* ═══ i18n: English is the original/default; pt-BR is the dictionary.
+   Choice persists in 'window-lang'. Saved-data keys (ia_favoritos,
+   ia_seen, ia_seenbase) are never renamed. ═══ */
+const STR={
+ en:{title:'Window — random Wikimedia Commons images',
+  metaDesc:'A random window into the world: free Wikimedia Commons photos with context — reload and discover.',
+  brand:'Window',brandSub:'· random Wikimedia Commons images',picAlt:'random Wikimedia Commons image',
+  chipTitle:'Choose mode',chipAria:'Choose image mode',
+  favsTitle:'My favorites',favsAria:'Favorites',configTitle:'Settings',configAria:'Settings',
+  langBtnTitle:'Change language',langBtnAria:'Change language',langCur:'EN',
+  loading:'looking for images…',
+  ribbon:'anemoia — empty places that keep the memory of those who once filled them',
+  nextTitle:'Next [→]',nextAria:'Next',playTitle:'Pause/resume [P]',
+  pauseAria:'Pause auto-advance',resumeAria:'Resume auto-advance',
+  heartTitle:'Favorite [L]',heartAria:'Favorite current image',
+  linkTitle:'Copy link to the original page',linkAria:'Copy link',
+  fullTitle:'Fullscreen [F]',fullAria:'Fullscreen',
+  splashSub:'opening a window to the world on Wikimedia Commons…',
+  modesTitle:'Modes',modesHint:'Every mode looks for exactly what it promises. Pick by mood, time, nature, place… or your own theme.',
+  close:'Close',mode:'Mode',yearLabel:'Year (1826 to 2025)',termLabel:'Theme, place, era or atmosphere',
+  termPh:'e.g. paris 1900, lighthouses in fog, tulips…',cancel:'Cancel',showImages:'Show images',
+  yearModeTitle:'📅 A specific year',yearModeHint:'Images recorded in that year — a trip through time.',
+  themeModeTitle:'✏️ My theme',themeModeHint:'Type any theme, place, era or atmosphere (English works best — Commons indexes mostly in English).',
+  favsModalTitle:'My favorites',
+  favsHint:'Saved in this browser. The <b>“Similar”</b> mode uses these images’ Commons categories to find lookalikes.',
+  configModalTitle:'Settings',
+  configHint:'Images: <b>Wikimedia Commons</b> (millions of free photos). Author and license shown on every image.',
+  autoLabel:'Auto-advance',shortcutsLabel:'Shortcuts',
+  shortcuts:'→ / space = next · P = pause · F = fullscreen · L = favorite · M = mode menu',
+  timerOpts:{5:'every 5 seconds',10:'every 10 seconds',15:'every 15 seconds',30:'every 30 seconds',60:'every 1 minute',0:'off (manual only)'},
+  langModalTitle:'Language',langHint:'Choose your language. You can change it anytime with the button in the header.',
+  unknownArtist:'unknown author',apiError:'API error',
+  overloaded:'Wikimedia is overloaded — try again in a moment',
+  favFirst:'❤️ Favorite a few images first — showing random ones meanwhile',
+  noResultsTheme:term=>`Nothing found for "${term}" — showing random ones; tweak the theme ✏️`,
+  littleMaterial:'Little material in this mode right now — mixing in random ones',
+  removedFav:'Removed from favorites',favorited:'❤ Favorited',
+  autoOn:'▶ auto-advance on',paused:'⏸ paused',
+  noImage:'No image loaded yet',linkCopied:'🔗 Page link copied ✓',
+  linkCopyFail:'Could not copy — the link is: ',writeTheme:'Type a theme 🙂',
+  favsEmpty:'No favorites yet — tap the ❤ on an image that moves you. Then try the ❤️ Similar mode.',
+  removeTitle:'Remove',removeAria:title=>'Remove from favorites: '+title},
+ 'pt-BR':{title:'Janela — imagens aleatórias do Wikimedia Commons',
+  metaDesc:'Uma janela aleatória pro mundo: fotos livres do Wikimedia Commons com contexto — recarregue e descubra.',
+  brand:'Janela',brandSub:'· imagens aleatórias do Wikimedia Commons',picAlt:'imagem aleatória do Wikimedia Commons',
+  chipTitle:'Escolher modo',chipAria:'Escolher modo de imagens',
+  favsTitle:'Meus favoritos',favsAria:'Favoritos',configTitle:'Configurações',configAria:'Configurações',
+  langBtnTitle:'Trocar idioma',langBtnAria:'Trocar idioma',langCur:'PT',
+  loading:'buscando imagens…',
+  ribbon:'anemoia — lugares vazios que guardam a memória de quem um dia os encheu',
+  nextTitle:'Próxima [→]',nextAria:'Próxima',playTitle:'Pausar/retomar [P]',
+  pauseAria:'Pausar passagem automática',resumeAria:'Retomar passagem automática',
+  heartTitle:'Favoritar [L]',heartAria:'Favoritar imagem atual',
+  linkTitle:'Copiar link da página original',linkAria:'Copiar link',
+  fullTitle:'Tela cheia [F]',fullAria:'Tela cheia',
+  splashSub:'buscando uma janela para o mundo no Wikimedia Commons…',
+  modesTitle:'Modos',modesHint:'Cada modo busca exatamente o que promete. Escolha por clima, tempo, natureza, lugar… ou o seu tema.',
+  close:'Fechar',mode:'Modo',yearLabel:'Ano (1826 a 2025)',termLabel:'Tema, lugar, época ou atmosfera',
+  termPh:'ex.: paris 1900, faróis na neblina, tulipas…',cancel:'Cancelar',showImages:'Mostrar imagens',
+  yearModeTitle:'📅 Um ano específico',yearModeHint:'Imagens registradas naquele ano — uma viagem no tempo.',
+  themeModeTitle:'✏️ Meu tema',themeModeHint:'Digite qualquer tema, lugar, época ou atmosfera (em português ou inglês — o Commons indexa melhor em inglês).',
+  favsModalTitle:'Meus favoritos',
+  favsHint:'Salvos neste navegador. O modo <b>“Parecidos”</b> usa as categorias destas imagens no Commons para achar parecidas.',
+  configModalTitle:'Configurações',
+  configHint:'Imagens: <b>Wikimedia Commons</b> (milhões de fotos livres). Autor e licença exibidos em cada imagem.',
+  autoLabel:'Passagem automática',shortcutsLabel:'Atalhos',
+  shortcuts:'→ / espaço = próxima · P = pausar · F = tela cheia · L = favoritar · M = menu de modos',
+  timerOpts:{5:'a cada 5 segundos',10:'a cada 10 segundos',15:'a cada 15 segundos',30:'a cada 30 segundos',60:'a cada 1 minuto',0:'desligada (só manual)'},
+  langModalTitle:'Idioma',langHint:'Escolha seu idioma. Dá pra trocar quando quiser pelo botão no topo.',
+  unknownArtist:'autor desconhecido',apiError:'erro da API',
+  overloaded:'Wikimedia sobrecarregada — tenta de novo em instantes',
+  favFirst:'❤️ Favorite algumas imagens primeiro — mostrando aleatórias enquanto isso',
+  noResultsTheme:term=>`Não achei nada para "${term}" — mostrando aleatórias; ajusta o tema ✏️`,
+  littleMaterial:'Pouco material agora nesse modo — misturando com aleatórias',
+  removedFav:'Removido dos favoritos',favorited:'❤ Favoritado',
+  autoOn:'▶ passagem automática',paused:'⏸ pausado',
+  noImage:'Nenhuma imagem carregada ainda',linkCopied:'🔗 Link da página copiado ✓',
+  linkCopyFail:'Não deu para copiar — o link é: ',writeTheme:'Escreve um tema 🙂',
+  favsEmpty:'Nenhum favorito ainda — toque no ❤ numa imagem que te tocar. Depois experimente o modo ❤️ Parecidos.',
+  removeTitle:'Remover',removeAria:title=>'Remover dos favoritos: '+title}
+};
+let LANG=store.get('window-lang')==='pt-BR'?'pt-BR':'en';
+const t=k=>STR[LANG][k]!==undefined?STR[LANG][k]:(STR.en[k]!==undefined?STR.en[k]:k);
+
 const CATS=[
-  {cat:'Sorte',        modos:['aleatorio']},
-  {cat:'Atmosferas',   modos:['calmo','animado','melancolico','epico','tempestades']},
-  {cat:'Tempo',        modos:['historico','anemoia','ano']},
-  {cat:'Natureza',     modos:['campos','florestas','rios','vulcoes','neve','deserto','oceano','agricultura']},
-  {cat:'Céu e espaço', modos:['ceu','espaco']},
-  {cat:'Caminhos',     modos:['estradas','trens','pontes','farois']},
-  {cat:'Lugares',      modos:['cidades','vazios','abandonados','catedrais']},
-  {cat:'Você',         modos:['parecidos','custom']},
+  {cat:'Luck',          catPt:'Sorte',        modos:['aleatorio']},
+  {cat:'Atmospheres',   catPt:'Atmosferas',   modos:['calmo','animado','melancolico','epico','tempestades']},
+  {cat:'Time',          catPt:'Tempo',        modos:['historico','anemoia','ano']},
+  {cat:'Nature',        catPt:'Natureza',     modos:['campos','florestas','rios','vulcoes','neve','deserto','oceano','agricultura']},
+  {cat:'Sky and space', catPt:'Céu e espaço', modos:['ceu','espaco']},
+  {cat:'Paths',         catPt:'Caminhos',     modos:['estradas','trens','pontes','farois']},
+  {cat:'Places',        catPt:'Lugares',      modos:['cidades','vazios','abandonados','catedrais']},
+  {cat:'Yours',         catPt:'Você',         modos:['parecidos','custom']},
 ];
 const MODES={
-  aleatorio:   {ic:'🎲', nome:'Aleatório'},
-  calmo:       {ic:'🧘', nome:'Calmo'},
-  animado:     {ic:'🎉', nome:'Animado'},
-  melancolico: {ic:'🌧️', nome:'Melancólico'},
-  epico:       {ic:'⚡', nome:'Épico'},
-  historico:   {ic:'🏛️', nome:'Histórico'},
-  anemoia:     {ic:'🎞️', nome:'Anemoia'},
-  ano:         {ic:'📅', nome:'Ano…'},
-  campos:      {ic:'🌾', nome:'Campos infinitos'},
-  vulcoes:     {ic:'🌋', nome:'Vulcões'},
-  neve:        {ic:'❄️', nome:'Neve e gelo'},
-  deserto:     {ic:'🏜️', nome:'Deserto'},
-  oceano:      {ic:'🌊', nome:'Oceano e tempestades'},
-  ceu:         {ic:'🌌', nome:'Céu noturno'},
-  vazios:      {ic:'🚉', nome:'Ecos de movimento'},
-  abandonados: {ic:'🏚️', nome:'Abandonados'},
-  cidades:     {ic:'🌃', nome:'Cidades à noite'},
-  parecidos:   {ic:'❤️', nome:'Parecidos com favoritos'},
-  custom:      {ic:'✏️', nome:'Meu tema'},
-  estradas:    {ic:'🛤️', nome:'Estradas e trilhos'},
-  trens:       {ic:'🚂', nome:'Trens antigos'},
-  pontes:      {ic:'🌉', nome:'Pontes'},
-  farois:      {ic:'🗼', nome:'Faróis e costa'},
-  florestas:   {ic:'🌲', nome:'Florestas'},
-  rios:        {ic:'🏞️', nome:'Rios e cachoeiras'},
-  agricultura: {ic:'🚜', nome:'Agricultura'},
-  tempestades: {ic:'⛈️', nome:'Tempestades'},
-  catedrais:   {ic:'⛪', nome:'Catedrais'},
-  espaco:      {ic:'🚀', nome:'Espaço'},
+  aleatorio:   {ic:'🎲', nome:'Random', nomePt:'Aleatório'},
+  calmo:       {ic:'🧘', nome:'Calm', nomePt:'Calmo'},
+  animado:     {ic:'🎉', nome:'Lively', nomePt:'Animado'},
+  melancolico: {ic:'🌧️', nome:'Melancholic', nomePt:'Melancólico'},
+  epico:       {ic:'⚡', nome:'Epic', nomePt:'Épico'},
+  historico:   {ic:'🏛️', nome:'Historical', nomePt:'Histórico'},
+  anemoia:     {ic:'🎞️', nome:'Anemoia', nomePt:'Anemoia'},
+  ano:         {ic:'📅', nome:'Year…', nomePt:'Ano…'},
+  campos:      {ic:'🌾', nome:'Endless fields', nomePt:'Campos infinitos'},
+  vulcoes:     {ic:'🌋', nome:'Volcanoes', nomePt:'Vulcões'},
+  neve:        {ic:'❄️', nome:'Snow and ice', nomePt:'Neve e gelo'},
+  deserto:     {ic:'🏜️', nome:'Desert', nomePt:'Deserto'},
+  oceano:      {ic:'🌊', nome:'Ocean and storms', nomePt:'Oceano e tempestades'},
+  ceu:         {ic:'🌌', nome:'Night sky', nomePt:'Céu noturno'},
+  vazios:      {ic:'🚉', nome:'Motion echoes', nomePt:'Ecos de movimento'},
+  abandonados: {ic:'🏚️', nome:'Abandoned', nomePt:'Abandonados'},
+  cidades:     {ic:'🌃', nome:'Cities at night', nomePt:'Cidades à noite'},
+  parecidos:   {ic:'❤️', nome:'Similar to favorites', nomePt:'Parecidos com favoritos'},
+  custom:      {ic:'✏️', nome:'My theme', nomePt:'Meu tema'},
+  estradas:    {ic:'🛤️', nome:'Roads and rails', nomePt:'Estradas e trilhos'},
+  trens:       {ic:'🚂', nome:'Old trains', nomePt:'Trens antigos'},
+  pontes:      {ic:'🌉', nome:'Bridges', nomePt:'Pontes'},
+  farois:      {ic:'🗼', nome:'Lighthouses and coast', nomePt:'Faróis e costa'},
+  florestas:   {ic:'🌲', nome:'Forests', nomePt:'Florestas'},
+  rios:        {ic:'🏞️', nome:'Rivers and waterfalls', nomePt:'Rios e cachoeiras'},
+  agricultura: {ic:'🚜', nome:'Farming', nomePt:'Agricultura'},
+  tempestades: {ic:'⛈️', nome:'Storms', nomePt:'Tempestades'},
+  catedrais:   {ic:'⛪', nome:'Cathedrals', nomePt:'Catedrais'},
+  espaco:      {ic:'🚀', nome:'Space', nomePt:'Espaço'},
 };
 /* ~10 buscas LITERAIS por modo — se uma vier fraca, as outras sustentam */
 const POOLS={
@@ -534,10 +648,10 @@ async function wm(params){
     if(r.status===429){ await sleep(4000*(tent+1)); continue; }
     if(!r.ok) throw new Error('HTTP '+r.status);
     const d=await r.json();
-    if(d.error) throw new Error(d.error.info||'erro da API');
+    if(d.error) throw new Error(d.error.info||t('apiError'));
     return d;
   }
-  throw new Error('Wikimedia sobrecarregada — tenta de novo em instantes');
+  throw new Error(t('overloaded'));
 }
 function limparHTML(s){ return (s||'').replace(/<[^>]*>/g,'').replace(/\s+/g,' ').trim(); }
 function filtrar(d){
@@ -556,7 +670,7 @@ function filtrar(d){
       out.push({ id:p.pageid, thumb:ii.thumburl, page:ii.descriptionurl,
       base,
       title:p.title.replace(/^File:/,'').replace(/\.(jpe?g|png)$/i,''),
-      artist:limparHTML(md.Artist&&md.Artist.value).slice(0,60)||'autor desconhecido',
+      artist:limparHTML(md.Artist&&md.Artist.value).slice(0,60),
       lic:(md.LicenseShortName&&limparHTML(md.LicenseShortName.value))||'Commons',
       ano, w:ii.width, h:ii.height });
   }
@@ -664,12 +778,10 @@ function pedirLote(){
     catch(e){ if(myGen===gen) banner('⚠️ '+e.message); }
     if(myGen!==gen) return;                     /* modo mudou no meio: descarta */
     if(q===null){                               /* 'parecidos' sem favoritos */
-      banner('❤️ Favorite algumas imagens primeiro — mostrando aleatórias enquanto isso');
+      banner(t('favFirst'));
       try{ q=await loteAleatorio(2); }catch(e){}
     } else if(!q.length&&S.mode!=='aleatorio'){
-      banner(S.mode==='custom'
-        ? `Não achei nada para "${S.termo}" — mostrando aleatórias; ajusta o tema ✏️`
-        : 'Pouco material agora nesse modo — misturando com aleatórias');
+      banner(S.mode==='custom' ? t('noResultsTheme')(S.termo) : t('littleMaterial'));
       try{ q=await loteAleatorio(2); }catch(e){}
     }
     if(myGen===gen&&q&&q.length) S.queue.push(...q);
@@ -699,17 +811,17 @@ async function proxima(){
 /* ============ exibição ============ */
 function renderMenu(){
   $('#menu-lista').innerHTML=CATS.map(g=>`
-    <div class="msec"><div class="msec-t">${g.cat}</div>
+    <div class="msec"><div class="msec-t">${LANG==='pt-BR'?g.catPt:g.cat}</div>
     <div class="mgrid">${g.modos.map(id=>{
       const m=MODES[id];
       return `<button class="mitem${id===S.mode?' active':''}" data-m="${id}" aria-pressed="${id===S.mode}">
-        <span class="mi">${m.ic}</span><span>${m.nome}</span></button>`;
+        <span class="mi">${m.ic}</span><span>${LANG==='pt-BR'?m.nomePt:m.nome}</span></button>`;
     }).join('')}</div></div>`).join('');
   document.querySelectorAll('.mitem').forEach(b=>b.onclick=()=>{ $('#m-modos').hidden=true; selecionar(b.dataset.m); });
 }
 function renderChip(){
   const m=MODES[S.mode];
-  $('#chip-modo').innerHTML=`${m.ic} <span class="n">${m.nome}</span> <span class="caret">▼</span>`;
+  $('#chip-modo').innerHTML=`${m.ic} <span class="n">${LANG==='pt-BR'?m.nomePt:m.nome}</span> <span class="caret">▼</span>`;
 }
 function selecionar(m){
   if(S.mode===m&&S.queue.length){ return; }
@@ -720,14 +832,14 @@ function selecionar(m){
   recomecar();
 }
 function pedirAno(){
-  $('#in-t').textContent='📅 Um ano específico';
-  $('#in-h').textContent='Imagens registradas naquele ano — uma viagem no tempo.';
+  $('#in-t').textContent=t('yearModeTitle');
+  $('#in-h').textContent=t('yearModeHint');
   $('#in-y').hidden=false; $('#in-tx').hidden=true; $('#m-in').hidden=false;
   setTimeout(()=>$('#in-year').focus(),50);
 }
 function pedirTema(){
-  $('#in-t').textContent='✏️ Meu tema';
-  $('#in-h').textContent='Digite qualquer tema, lugar, época ou atmosfera (em português ou inglês — o Commons indexa melhor em inglês).';
+  $('#in-t').textContent=t('themeModeTitle');
+  $('#in-h').textContent=t('themeModeHint');
   $('#in-tx').hidden=false; $('#in-y').hidden=true; $('#m-in').hidden=false;
   setTimeout(()=>$('#in-term').focus(),50);
 }
@@ -740,7 +852,7 @@ function mostrar(c){
     $('#pic').classList.add('on');
     $('#cap').hidden=false; $('#cap').classList.add('on');
     $('#cap-t').textContent=c.title; $('#cap-t').title=c.title;
-    $('#cap-m').innerHTML=`${c.ano?c.ano+' · ':''}${esc(c.artist)} · ${esc(c.lic)} · <a href="${c.page}" target="_blank" rel="noopener">Commons ↗</a>`;
+    $('#cap-m').innerHTML=`${c.ano?c.ano+' · ':''}${esc(c.artist||t('unknownArtist'))} · ${esc(c.lic)} · <a href="${c.page}" target="_blank" rel="noopener">Commons ↗</a>`;
     atualizarHeart();
     dispararProgresso();
   };
@@ -776,7 +888,7 @@ function retomarProg(){
 function setAuto(v){
   S.auto=v;
   $('#c-play').setAttribute('aria-pressed', String(!v));
-  $('#c-play').setAttribute('aria-label', v?'Pausar passagem automática':'Retomar passagem automática');
+  $('#c-play').setAttribute('aria-label', v?t('pauseAria'):t('resumeAria'));
   $('#ic-pause').style.display=v?'':'none';
   $('#ic-play').style.display=v?'none':'';
   if(v){ retomarProg(); } else { congelarProg(); }
@@ -792,35 +904,109 @@ function salvarFavs(){ store.set('ia_favoritos',JSON.stringify(S.favs));
 function toggleFav(){
   const c=S.cur; if(!c) return;
   const i=S.favs.findIndex(f=>f.id===c.id);
-  if(i>=0){ S.favs.splice(i,1); toast('Removido dos favoritos'); }
-  else{ S.favs.unshift({...c,quando:Date.now()}); toast('❤ Favoritado'); }
+  if(i>=0){ S.favs.splice(i,1); toast(t('removedFav')); }
+  else{ S.favs.unshift({...c,quando:Date.now()}); toast(t('favorited')); }
   salvarFavs(); atualizarHeart();
   const hb=$('#c-heart'); hb.classList.remove('pop'); void hb.offsetWidth; hb.classList.add('pop');
 }
 function atualizarHeart(){ const on=!!(S.cur&&S.favs.some(f=>f.id===S.cur.id)); $('#c-heart').classList.toggle('on', on); $('#c-heart').setAttribute('aria-pressed', String(on)); }
 function renderFavs(){
   const g=$('#favgrid');
-  if(!S.favs.length){ g.innerHTML='<p class="hint">Nenhum favorito ainda — toque no ❤ numa imagem que te tocar. Depois experimente o modo ❤️ Parecidos.</p>'; return; }
+  if(!S.favs.length){ g.innerHTML='<p class="hint">'+t('favsEmpty')+'</p>'; return; }
   g.innerHTML=S.favs.map(f=>`
     <div class="fcard">
       <a href="${f.page}" target="_blank" rel="noopener"><img src="${f.thumb}" alt="${esc(f.title)}" loading="lazy"></a>
       <span class="ft" title="${esc(f.title)}">${esc(f.title)}</span>
-      <button class="fx" data-id="${f.id}" title="Remover" aria-label="Remover dos favoritos: ${esc(f.title)}">✕</button>
+      <button class="fx" data-id="${f.id}" title="${t('removeTitle')}" aria-label="${esc(t('removeAria')(f.title))}">✕</button>
     </div>`).join('');
   g.querySelectorAll('.fx').forEach(b=>b.onclick=()=>{
     S.favs=S.favs.filter(f=>String(f.id)!==b.dataset.id); salvarFavs(); renderFavs(); atualizarHeart();
   });
 }
 
+/* ============ i18n: apply + picker ============ */
+function applyLang(lang){
+  LANG=lang==='pt-BR'?'pt-BR':'en';
+  document.documentElement.lang=LANG;
+  document.title=t('title');
+  const md=document.querySelector('meta[name="description"]'); if(md) md.content=t('metaDesc');
+  $('#brand-name').textContent=t('brand');
+  $('#brand-sub').textContent=t('brandSub');
+  $('#pic').alt=t('picAlt');
+  const st=$('#splash-t'); st.setAttribute('aria-label',t('brand'));
+  [...st.children].forEach((sp,i)=>{ sp.textContent=t('brand')[i]||''; });
+  $('#splash-s').textContent=t('splashSub');
+  const chip=$('#chip-modo'); chip.title=t('chipTitle'); chip.setAttribute('aria-label',t('chipAria'));
+  const bf=$('#btn-favs'); bf.title=t('favsTitle'); bf.setAttribute('aria-label',t('favsAria'));
+  const bc=$('#btn-config'); bc.title=t('configTitle'); bc.setAttribute('aria-label',t('configAria'));
+  const bl=$('#btn-lang'); bl.title=t('langBtnTitle'); bl.setAttribute('aria-label',t('langBtnAria'));
+  $('#lang-cur').textContent=t('langCur');
+  $('#loading .lt').textContent=t('loading');
+  $('#ribbon').textContent=t('ribbon');
+  const set=(id,title,aria)=>{const el=$(id); el.title=t(title); el.setAttribute('aria-label',t(aria));};
+  set('#c-next','nextTitle','nextAria'); set('#c-heart','heartTitle','heartAria');
+  set('#c-link','linkTitle','linkAria'); set('#c-full','fullTitle','fullAria');
+  $('#c-play').title=t('playTitle');
+  $('#c-play').setAttribute('aria-label', S.auto?t('pauseAria'):t('resumeAria'));
+  $('#modos-t').textContent=t('modesTitle'); $('#modos-hint').textContent=t('modesHint');
+  $('#modos-close').textContent=t('close');
+  $('#in-t').textContent=t('mode');
+  $('#in-year-label').textContent=t('yearLabel'); $('#in-term-label').textContent=t('termLabel');
+  $('#in-term').placeholder=t('termPh');
+  $('#in-cancel').textContent=t('cancel'); $('#in-go').textContent=t('showImages');
+  $('#favs-t').textContent=t('favsModalTitle'); $('#favs-hint').innerHTML=t('favsHint');
+  $('#favs-close').textContent=t('close');
+  $('#config-t').textContent=t('configModalTitle'); $('#config-hint').innerHTML=t('configHint');
+  $('#cfg-timer-label').textContent=t('autoLabel');
+  [...$('#cfg-timer').options].forEach(o=>{ o.textContent=t('timerOpts')[o.value]||o.textContent; });
+  $('#cfg-keys-label').textContent=t('shortcutsLabel'); $('#cfg-keys').textContent=t('shortcuts');
+  $('#cfg-close').textContent=t('close');
+  $('#lang-t').textContent=t('langModalTitle'); $('#lang-hint').textContent=t('langHint');
+  $('#lang-close').textContent=t('close');
+  document.querySelectorAll('.lang-opt').forEach(o=>o.setAttribute('aria-checked',String(o.dataset.lang===LANG)));
+  renderMenu(); renderChip();
+  if(!$('#m-favs').hidden) renderFavs();
+  if(window.__paintSnd) window.__paintSnd();
+}
+function setLang(lang){ applyLang(lang); store.set('window-lang',LANG); }
+let langReturnFocus=null;
+function abrirPicker(){
+  langReturnFocus=document.activeElement;
+  document.querySelectorAll('.lang-opt').forEach(o=>o.setAttribute('aria-checked',String(o.dataset.lang===LANG)));
+  $('#m-lang').hidden=false;
+  const sel=document.querySelector('.lang-opt[aria-checked="true"]')||document.querySelector('.lang-opt');
+  if(sel) sel.focus();
+}
+function fecharPicker(){
+  /* first open: closing without choosing = English, persisted */
+  if(!store.get('window-lang')) setLang('en');
+  $('#m-lang').hidden=true;
+  if(langReturnFocus&&langReturnFocus.focus&&langReturnFocus!==document.body) langReturnFocus.focus();
+}
+document.querySelectorAll('.lang-opt').forEach(o=>{
+  o.onclick=()=>{ setLang(o.dataset.lang); $('#m-lang').hidden=true;
+    if(langReturnFocus&&langReturnFocus.focus&&langReturnFocus!==document.body) langReturnFocus.focus(); };
+});
+$('#lang-close').onclick=fecharPicker;
+$('#m-lang').addEventListener('click',e=>{ if(e.target.id==='m-lang') fecharPicker(); });
+$('#m-lang').addEventListener('keydown',e=>{
+  if(e.key!=='ArrowDown'&&e.key!=='ArrowUp'&&e.key!=='ArrowRight'&&e.key!=='ArrowLeft') return;
+  const opts=[...document.querySelectorAll('.lang-opt')];
+  const i=opts.indexOf(document.activeElement); if(i<0) return;
+  e.preventDefault();
+  opts[(i+(e.key==='ArrowDown'||e.key==='ArrowRight'?1:-1)+opts.length)%opts.length].focus();
+});
+$('#btn-lang').onclick=abrirPicker;
+
 /* ============ eventos ============ */
 $('#c-next').onclick=()=>proxima();
-$('#c-play').onclick=()=>{ setAuto(!S.auto); toast(S.auto?'▶ passagem automática':'⏸ pausado'); };
+$('#c-play').onclick=()=>{ setAuto(!S.auto); toast(S.auto?t('autoOn'):t('paused')); };
 $('#c-heart').onclick=toggleFav;
 $('#c-full').onclick=()=>{ document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{}); };
 $('#c-link').onclick=async()=>{
-  if(!S.cur){ toast('Nenhuma imagem carregada ainda'); return; }
+  if(!S.cur){ toast(t('noImage')); return; }
   const ok=await copyText(S.cur.page);
-  toast(ok?'🔗 Link da página copiado ✓':'Não deu para copiar — o link é: '+S.cur.page);
+  toast(ok?t('linkCopied'):t('linkCopyFail')+S.cur.page);
 };
 $('#chip-modo').onclick=()=>{ renderMenu(); $('#m-modos').hidden=false; };
 $('#modos-close').onclick=()=>{$('#m-modos').hidden=true;};
@@ -836,14 +1022,18 @@ $('#in-go').onclick=()=>{
     $('#m-in').hidden=true; recomecar();
   } else {
     const t=$('#in-term').value.trim();
-    if(!t){ toast('Escreve um tema 🙂'); return; }
+    if(!t){ toast(t('writeTheme')); return; }
     S.termo=t; $('#m-in').hidden=true; recomecar();
   }
 };
 $('#in-term').addEventListener('keydown',e=>{ if(e.key==='Enter') $('#in-go').click(); });
 $('#in-year').addEventListener('keydown',e=>{ if(e.key==='Enter') $('#in-go').click(); });
 document.addEventListener('keydown',e=>{
-  if(e.key==='Escape'){ document.querySelectorAll('.modal:not([hidden])').forEach(m=>m.hidden=true); return; }
+  if(e.key==='Escape'){
+    if(!$('#m-lang').hidden){ fecharPicker(); return; }
+    document.querySelectorAll('.modal:not([hidden])').forEach(m=>m.hidden=true); return;
+  }
+  if(document.querySelector('.modal:not([hidden])')) return; /* modal open: no app shortcuts */
   if(e.target.tagName==='INPUT'||e.target.tagName==='SELECT') return;
   if(e.key==='ArrowRight'||e.key===' '){ e.preventDefault(); proxima(); }
   else if(e.key==='f') $('#c-full').click();
@@ -860,7 +1050,8 @@ document.addEventListener('touchend',e=>{
 },{passive:true});
 
 /* ============ boot ============ */
-renderMenu(); renderChip(); salvarFavs();
+applyLang(LANG); salvarFavs();
+if(!store.get('window-lang')) abrirPicker();   /* first open only; English pre-selected */
 recomecar();
 </script>
 <script>
@@ -1051,11 +1242,13 @@ var btn=document.createElement('button');
 btn.type='button'; btn.className='snd-toggle';
 function paint(){
   btn.setAttribute('aria-pressed',String(enabled));
-  btn.setAttribute('aria-label',enabled?'Desativar sons da interface':'Ativar sons da interface');
+  var pt=document.documentElement.lang==='pt-BR';
+  btn.setAttribute('aria-label',enabled?(pt?'Desativar sons da interface':'Turn interface sounds off'):(pt?'Ativar sons da interface':'Turn interface sounds on'));
   btn.title=btn.getAttribute('aria-label');
   btn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/>'+(enabled?'<path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.4 5.6a9 9 0 0 1 0 12.8"/>':'<path d="m16 9 6 6M22 9l-6 6"/>')+'</svg>';
 }
 paint();
+window.__paintSnd=paint; /* i18n: label follows <html lang> */
 btn.addEventListener('click',function(){
   enabled=!enabled;
   try{localStorage.setItem(KEY,enabled?'on':'off');}catch(e){}

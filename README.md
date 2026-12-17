@@ -1,13 +1,13 @@
 [🇧🇷 Português](README.pt-BR.md)
 
-# Janela — Random Images
+# Window — Random Images
 
-<img src="logo.svg" width="72" alt="Janela logo">
+<img src="logo.svg" width="72" alt="Window logo">
 
-[![tests](https://github.com/lucsdevgg/imagens-aleatorias/actions/workflows/ci.yml/badge.svg)](https://github.com/lucsdevgg/imagens-aleatorias/actions/workflows/ci.yml)
+[![tests](https://github.com/lucsdevgg/window/actions/workflows/ci.yml/badge.svg)](https://github.com/lucsdevgg/window/actions/workflows/ci.yml)
 
 ## 🌐 Try it now
-**https://lucsdevgg.github.io/imagens-aleatorias** — free, no account. Favorites stay in your browser.
+**https://lucsdevgg.github.io/window** — free, no account. Favorites stay in your browser.
 
 > A random window into the world: **Wikimedia Commons** images changing on their own, with atmosphere modes — calm, lively, historical, **anemoia**, endless fields, places that used to be busy and today are empty, abandoned… or your own theme.
 
@@ -41,6 +41,7 @@ Every mode runs **10+ literal searches** on the theme, aggregated — if one com
 - **❤️ Favorites** saved in the browser, with a gallery;
 - **Credits always visible**: author, year and license of every image, linking to the original page (Commons license requirement);
 - **Shortcuts**: `→`/space next · `P` pause · `F` fullscreen · `L` favorite · swipe on mobile;
+- **English / Português (BR)**: English by default, language picker on first open, switch anytime with the header button (choice saved in your browser);
 - Loads **1600px thumbnails** (never the giant originals) and filters maps/diagrams;
 
 ## 🔧 Technical
@@ -56,6 +57,6 @@ MIT — see [LICENSE](LICENSE).
 ## Development
 ```bash
 npm ci
-npm test   # 19-check suite (jsdom)
+npm test   # 19-check suite + i18n suite (jsdom)
 ```
 Tests run on push via GitHub Actions.

@@ -2,12 +2,12 @@
 
 # Janela — Imagens Aleatórias
 
-<img src="logo.svg" width="72" alt="Janela logo">
+<img src="logo.svg" width="72" alt="Logo da Janela (Window)">
 
-[![testes](https://github.com/lucsdevgg/imagens-aleatorias/actions/workflows/ci.yml/badge.svg)](https://github.com/lucsdevgg/imagens-aleatorias/actions/workflows/ci.yml)
+[![testes](https://github.com/lucsdevgg/window/actions/workflows/ci.yml/badge.svg)](https://github.com/lucsdevgg/window/actions/workflows/ci.yml)
 
-**## 🌐 Teste agora
-**https://lucsdevgg.github.io/imagens-aleatorias** — grátis, sem conta. Favoritos ficam no teu navegador.**
+## 🌐 Teste agora
+**https://lucsdevgg.github.io/window** — grátis, sem conta. Favoritos ficam no teu navegador.
 
 > Uma janela aleatória para o mundo: imagens do **Wikimedia Commons** trocando sozinhas, com modos de atmosfera — calmo, animado, histórico, **anemoia**, campos infinitos, lugares que já foram movimentados e hoje estão vazios, abandonados… ou o seu próprio tema.
 
@@ -41,6 +41,7 @@ Cada modo tem **10+ buscas literais** ao tema, agregadas — se uma vier fraca, 
 - **❤️ Favoritos** salvos no navegador, com galeria;
 - **Créditos sempre visíveis**: autor, ano e licença de cada imagem, com link para a página original (requisito das licenças do Commons);
 - **Atalhos**: `→`/espaço próxima · `P` pausa · `F` tela cheia · `L` favoritar · swipe no celular;
+- **English / Português (BR)**: inglês é o padrão, com seletor de idioma na primeira abertura e botão no topo pra trocar quando quiser (a escolha fica salva no navegador);
 - Carrega **miniaturas de 1600px** (nunca os originais gigantes) e filtra mapas/diagramas;
 
 ## 🔧 Técnico
@@ -55,6 +56,6 @@ MIT — vê o arquivo [LICENSE](LICENSE).
 ## Desenvolvimento
 ```bash
 npm ci
-npm test   # suíte com 14 checks (jsdom)
+npm test   # suíte com 19 checks + suíte i18n (jsdom)
 ```
 Testes rodam no push via GitHub Actions.
