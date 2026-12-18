@@ -1,0 +1,7 @@
+# Janela
+
+> Imagens aleatórias do Wikimedia Commons mudando sozinhas, com modos de atmosfera. Favoritos ficam no navegador.
+
+- Site: https://window-lucsdevgg.vercel.app
+- Source: https://github.com/lucsdevgg/window
+- Privacy: https://window-lucsdevgg.vercel.app/privacy.html
